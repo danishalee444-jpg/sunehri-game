@@ -8,6 +8,13 @@ Raja banein, apni fauj ke saath Vikings se ladein. Android 8 ya naya.
 - Naye update app ke andar dikhte hain; sirf badli hui files aati hain.
 - Download ke baad game bina net ke chalta hai.
 
+## The kingdom
+
+Days pass (about 3½ minutes each). Each dawn brings tax, harvest, the army's pay and new petitions. Villagers have names,
+trades and a daily round; buildings rise on marked plots; raids on the village cost lives. Rules live in
+`www/js/game/kingdom.js` (no graphics code, tested by `node --experimental-default-type=module --test tests/kingdom.test.mjs`),
+petitions in `www/js/game/petitions.js`.
+
 ## For developers
 
 | | |

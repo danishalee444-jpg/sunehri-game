@@ -14,7 +14,7 @@ export class Input {
     const keyMap = {
       KeyJ: 'attack', KeyK: 'block', KeyC: 'roll', KeyE: 'mount', KeyQ: 'weapon',
       Digit1: 'follow', Digit2: 'charge', Digit3: 'hold', Digit4: 'wall', Digit5: 'volley', Digit6: 'flank',
-      KeyM: 'map', Escape: 'pause', KeyR: 'recruit', Space: 'attack',
+      KeyM: 'map', Escape: 'pause', KeyR: 'recruit', Space: 'attack', KeyF: 'use', KeyT: 'court',
     };
     addEventListener('keydown', (e) => {
       this.keys.add(e.code);

@@ -138,32 +138,54 @@ export class Collision {
 
   // call once after every obstacle has been stamped
   buildNav() {
+    for (let cj = 0; cj < CN; cj++) for (let ci = 0; ci < CN; ci++) this.markCell(ci, cj);
+    for (let k = 0; k < CN * CN; k++) this.linkCell(k);
+  }
+
+  markCell(ci, cj) {
     const per = COARSE / FINE;
-    for (let cj = 0; cj < CN; cj++) {
-      for (let ci = 0; ci < CN; ci++) {
-        let hits = 0;
-        for (let j = 0; j < per; j++) for (let i = 0; i < per; i++) hits += this.fine[(cj * per + j) * FN + ci * per + i] ? 1 : 0;
-        const x = (ci + 0.5) * COARSE - HALF, z = (cj + 0.5) * COARSE - HALF;
-        const h = this.terrain.height(x, z);
-        const slope = Math.max(Math.abs(this.terrain.height(x + 2, z) - h), Math.abs(this.terrain.height(x, z + 2) - h));
-        const bridge = this.onBridge(x, z);
-        const k = cj * CN + ci;
-        this.coarse[k] = hits > 4 || !this.fits(x, z, 0.35) || (h < -0.9 && !bridge) || (slope > 2.3 && !bridge) ? 1 : 0;
-        this.cost[k] = h < 0.1 && !bridge ? 2.5 : this.terrain.road(x, z) < 3 ? 0.8 : 1;
+    let hits = 0;
+    for (let j = 0; j < per; j++) for (let i = 0; i < per; i++) hits += this.fine[(cj * per + j) * FN + ci * per + i] ? 1 : 0;
+    const x = (ci + 0.5) * COARSE - HALF, z = (cj + 0.5) * COARSE - HALF;
+    const h = this.terrain.height(x, z);
+    const slope = Math.max(Math.abs(this.terrain.height(x + 2, z) - h), Math.abs(this.terrain.height(x, z + 2) - h));
+    const bridge = this.onBridge(x, z);
+    const k = cj * CN + ci;
+    this.coarse[k] = hits > 4 || !this.fits(x, z, 0.35) || (h < -0.9 && !bridge) || (slope > 2.3 && !bridge) ? 1 : 0;
+    this.cost[k] = h < 0.1 && !bridge ? 2.5 : this.terrain.road(x, z) < 3 ? 0.8 : 1;
+  }
+
+  linkCell(k) {
+    if (this.coarse[k]) return;
+    const ci = k % CN, cj = (k / CN) | 0;
+    for (let d = 4; d < 8; d++) {       // the other four directions mirror these
+      const [di, dj] = DIRS[d];
+      const x = ci + di, y = cj + dj;
+      if (x < 0 || y >= CN || x >= CN || this.coarse[y * CN + x]) continue;
+      if (di && dj && (this.coarse[cj * CN + x] || this.coarse[y * CN + ci])) continue;
+      if (!this.edgeFree(ci, cj, di, dj)) continue;
+      this.edges[k] |= 1 << d;
+      this.edges[y * CN + x] |= 1 << (7 - d);
+    }
+  }
+
+  // something was built: redo the path finding around it only
+  updateNav(x, z, r) {
+    const lo = this.cell(x - r, z - r), hi = this.cell(x + r, z + r);
+    const i0 = lo % CN, j0 = (lo / CN) | 0, i1 = hi % CN, j1 = (hi / CN) | 0;
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) this.markCell(i, j);
+    for (let j = j0; j <= j1; j++) {
+      for (let i = i0; i <= i1; i++) {
+        const k = j * CN + i;
+        for (let d = 0; d < 8; d++) {
+          const x2 = i + DIRS[d][0], y2 = j + DIRS[d][1];
+          if (x2 >= 0 && y2 >= 0 && x2 < CN && y2 < CN) this.edges[y2 * CN + x2] &= ~(1 << (7 - d));
+        }
+        this.edges[k] = 0;
       }
     }
-    for (let k = 0; k < CN * CN; k++) {
-      if (this.coarse[k]) continue;
-      const ci = k % CN, cj = (k / CN) | 0;
-      for (let d = 4; d < 8; d++) {       // the other four directions mirror these
-        const [di, dj] = DIRS[d];
-        const x = ci + di, y = cj + dj;
-        if (x < 0 || y >= CN || x >= CN || this.coarse[y * CN + x]) continue;
-        if (di && dj && (this.coarse[cj * CN + x] || this.coarse[y * CN + ci])) continue;
-        if (!this.edgeFree(ci, cj, di, dj)) continue;
-        this.edges[k] |= 1 << d;
-        this.edges[y * CN + x] |= 1 << (7 - d);
-      }
+    for (let j = Math.max(0, j0 - 1); j <= Math.min(CN - 1, j1 + 1); j++) {
+      for (let i = Math.max(0, i0 - 1); i <= Math.min(CN - 1, i1 + 1); i++) this.linkCell(j * CN + i);
     }
   }
 

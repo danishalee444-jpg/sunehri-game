@@ -1,5 +1,5 @@
 """Generates every spoken line as a raw wav, each character category with its own set of voices."""
-import json, os, sys, zlib
+import json, os, subprocess, sys, zlib
 import numpy as np
 import sherpa_onnx as so
 import soundfile as sf
@@ -45,6 +45,33 @@ count = {}
 def number(cat):
     count[cat] = count.get(cat, -1) + 1
     return count[cat]
+
+
+def court():
+    """The lines of village and court: their own list, so that older recordings and their numbers stay put."""
+    js = "import('./www/js/game/petitions.js').then(m => console.log(JSON.stringify(m.PETITIONS.map(p => [p.id, p.who, p.say, p.text]))))"
+    wishes = json.loads(subprocess.check_output(['node', '--experimental-default-type=module', '-e', js], cwd=HERE + '/../..'))
+    lines = [('p_' + i, say_, sub, who) for i, who, say_, sub in wishes]
+    lines += [(cat, text, sub, None) for cat, text, sub in read('lines_court.txt')]
+    out, turn = [], {}
+    for cat, text, sub, who in lines:
+        i = number(cat)
+        female = who == 'woman' or cat.endswith('_f')
+        pool = WOMEN if female else MEN
+        if cat[0] == 'k':
+            sid = KING[0]
+        else:
+            turn[female] = turn.get(female, -1) + 1
+            sid = pool[turn[female] % len(pool)]
+        speed = 0.93 if cat.startswith(('p_', 'c_bad', 'c_upset')) else 1.04 if cat.startswith(('c_thanks', 'c_built', 'c_dawn')) else 1.0
+        say(hi, text, sid, speed, f'{cat}_{i}')
+        out.append(dict(id=f'{cat}_{i}', cat=cat, sub=sub, sid=sid))
+    json.dump(out, open(OUT + '/court.json', 'w'), ensure_ascii=False)
+    print(len(out), 'court lines')
+
+if sys.argv[1:] == ['court']:
+    court()
+    sys.exit()
 
 men = 0
 for cat, text, sub in read('lines_hi.txt'):

@@ -17,7 +17,8 @@
   <div id="status">
     <div class="bar"><i id="hp"></i></div>
     <div class="bar thin"><i id="sta"></i></div>
-    <div class="chips"><span class="gold">Sona <b id="gold">0</b></span><span>Fauj <b id="armyCount">0</b></span></div>
+    <div class="chips"><span class="gold">Sona <b id="gold">0</b></span><span>Fauj <b id="armyCount">0</b></span><span>Praja <b id="pop">0</b></span><span>Khushi <b id="happy">0</b></span><span>Anaj <b id="food">0</b></span></div>
+    <div class="chips"><span id="clock"></span></div>
   </div>
   <div id="top">
     <div id="objective"><svg id="objArrow" viewBox="0 0 16 16"><path d="M8 1 14 14 8 11 2 14Z"/></svg><span id="objText"></span></div>
@@ -25,11 +26,13 @@
     <div id="toast"></div>
   </div>
   <div id="corner">
+    <button id="courtBtn" data-action="court">Darbar<em id="wishCount"></em></button>
     <button id="menuBtn" aria-label="Menu">☰</button>
     <button id="mapbox" aria-label="Naksha"><canvas id="minimap" width="200" height="200"></canvas></button>
   </div>
   <div id="say" aria-live="off"><b></b> <span></span></div>
   <div id="flash"></div>
+  <button id="useBtn" data-action="use" hidden></button>
   <div id="banner"><h2></h2><p></p></div>
   <div id="commands">
     <button id="cmd-follow" data-action="follow">Saath chalo</button>
@@ -67,7 +70,7 @@
 
 <div id="loading">
   <h1>IRON CROWN</h1>
-  <p>Aap Maharaj hain. Uttar se Viking laute hain. Apni fauj lekar unke thikane jeetiye, aur Jarl Ragnvald ke gadh tak pahunchiye.</p>
+  <p>Aap Maharaj hain. Apni praja sambhaliye, gaon basaiye aur insaaf kijiye. Uttar se Viking laute hain: fauj lekar unke thikane jeetiye aur Jarl Ragnvald ke gadh tak pahunchiye.</p>
   <div id="progress"><i></i></div>
   <p id="loadText">Rajya tayyar ho raha hai…</p>
   <button id="startBtn" hidden>Yuddh shuru karein</button>

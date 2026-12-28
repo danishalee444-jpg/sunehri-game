@@ -5,6 +5,10 @@ import { updateActor, travel, stop } from './ai.js';
 import { damage, knockDown, dist } from './combat.js';
 import { muster, campPlan, morale, reserves, updateVolley, Chatter } from './tactics.js';
 import { Dialogue } from './dialogue.js';
+import { Kingdom, BUILDINGS } from './kingdom.js';
+import { PETITION } from './petitions.js';
+import { Folk, night } from './folk.js';
+import { plotPlace } from '../world/construction.js';
 import { CAMPS, START_ARMY, MAX_ARMY, COSTS, LABELS, WEAPONS, FORGE } from './world.js';
 import { SITES, WALLED } from '../world/layout.js';
 import { rand, clamp, turnTowards, mulberry } from '../core/math.js';
@@ -18,7 +22,7 @@ class Hash {
   rebuild(actors) {
     this.map.clear();
     for (const a of actors) {
-      if (a.dead) continue;
+      if (a.dead || a.indoors) continue;
       const k = Math.floor(a.x / CELL) * 4096 + Math.floor(a.z / CELL);
       const list = this.map.get(k);
       if (list) list.push(a);
@@ -35,6 +39,9 @@ class Hash {
     }
   }
 }
+
+// the dawn, night and building cries are recorded in men's voices
+const manly = (a) => a.soldier || (a.folk && a.kind !== 'woman');
 
 export class Game {
   constructor(deps) {
@@ -53,7 +60,10 @@ export class Game {
     this.camps = {};
     this.won = false;
     this.weapon = 'sword';
-    this.income = 0;
+    this.festival = 0;
+    this.towerIn = 0;
+    this.hammerIn = 0;
+    this.wishIn = 35;
     this.raidTimer = 200;
     this.raidLoot = 0;
     this.opening = 0;
@@ -101,6 +111,11 @@ export class Game {
     for (const kind of Object.keys(START_ARMY)) for (let i = 0; i < (roster[kind] || 0); i++) this.addSoldier(kind);
     this.reform();
     for (const a of this.army()) this.regroup(a);
+
+    this.kingdom = new Kingdom(save?.kingdom);
+    this.kingdom.captured = new Set(this.captured);
+    for (const b of this.kingdom.buildings) this.construction.add(b);
+    this.folk = new Folk(this);
 
     for (const key of Object.keys(CAMPS)) {
       if (this.captured.has(key)) this.settlements.setTeam(key, 0);
@@ -182,13 +197,9 @@ export class Game {
   }
 
   spawnCivilians() {
-    const v = SITES.village, f = SITES.fort;
+    const v = SITES.village;
     const rnd = mulberry(99);
-    for (let i = 0; i < 16; i++) {
-      const site = i < 12 ? v : f;
-      const p = this.freeSpot(site.x, site.z, 26, rnd);
-      this.spawn(i % 2 ? 'woman' : 'man', 2, p.x, p.z);
-    }
+    this.folk.populate();
     for (let i = 0; i < 9; i++) {
       const p = this.freeSpot(v.x + 40, v.z + 34, 14, rnd);
       this.spawn('sheep', 2, p.x, p.z);
@@ -302,6 +313,11 @@ export class Game {
   }
 
   onKill(a, from) {
+    if (a.folk) {
+      this.folk.lost(a);
+      this.kingdom.mourn();
+      this.hud.message(`Praja par hamla! ${a.folk.name} maara gaya`);
+    }
     if (a.team === 1 && from && from.team === 0) {
       this.kills++;
       this.gold += from === this.king ? 6 : 3;
@@ -369,6 +385,7 @@ export class Game {
   capture(key) {
     if (this.captured.has(key)) return;
     this.captured.add(key);
+    if (this.kingdom.conquered(key)) this.news('Aapne apna waada nibhaya. Praja jai-jaikar kar rahi hai!');
     const reward = CAMPS[key].reward;
     this.gold += reward;
     this.settlements.setTeam(key, 0);
@@ -385,10 +402,14 @@ export class Game {
     this.save();
   }
 
+  get maxArmy() { return MAX_ARMY + this.kingdom.troops; }
+
+  price(kind) { return Math.round(COSTS[kind] * (1 - this.kingdom.discount)); }
+
   recruit(kind) {
-    const cost = COSTS[kind];
-    if (this.army().length >= MAX_ARMY) return this.hud.message(`Fauj poori hai (${MAX_ARMY})`);
-    if (this.gold < cost) return this.hud.message('Sona kam hai. Dushman ke ilaake jeetiye.');
+    const cost = this.price(kind);
+    if (this.army().length >= this.maxArmy) return this.hud.message(`Fauj poori hai (${this.maxArmy})`);
+    if (this.gold < cost) return this.hud.message('Sona kam hai. Lagaan ya jeet ka intezaar kijiye.');
     this.gold -= cost;
     const a = this.addSoldier(kind);
     this.reform();
@@ -397,6 +418,194 @@ export class Game {
     this.hud.message(`${LABELS[kind]} fauj mein shaamil`);
     this.save();
     return true;
+  }
+
+  // ---------------------------------------------------------------- the realm
+
+  news(text) { this.hud.news(text); }
+
+  plotAt(x, z) {
+    for (const i of this.kingdom.freePlots()) {
+      const p = plotPlace(i);
+      if (Math.abs(x - p.x) < 5.5 && Math.abs(z - p.z) < 5.5) return i;
+    }
+    return -1;
+  }
+
+  // the king orders a building; without a plot it goes to the first free one
+  order(type, plot) {
+    const why = this.kingdom.refusal(type, this.gold);
+    if (why) {
+      this.hud.message(why);
+      return false;
+    }
+    const free = this.kingdom.freePlots();
+    const at = free.includes(plot) ? plot : free[0];
+    this.gold -= BUILDINGS[type].cost;
+    this.construction.add(this.kingdom.start(type, at));
+    this.audio.play('wood', 0.8);
+    this.audio.play('coin', 0.7, { delay: 0.2 });
+    this.hud.message(`${BUILDINGS[type].label} ban raha hai`);
+    this.talk.say('k_build', this.king, { chance: 0.8 });
+    // the masons drop what they are doing
+    for (const a of this.folk.list) if (a.kind === 'mason') a.folk.spot = null;
+    this.save();
+    return true;
+  }
+
+  setTax(level) {
+    const was = this.kingdom.tax;
+    if (level === was) return;
+    this.kingdom.setTax(level);
+    this.talk.say(level > was ? 'k_tax_up' : 'k_tax_down', this.king, { urgent: true });
+    this.save();
+  }
+
+  petitionWho(id) { return PETITION[id].who; }
+
+  // whoever brings the wish says it aloud
+  speakWish(id, a) {
+    const who = a || this.talk.speaker((o) => (PETITION[id].who === 'guard' ? o.soldier : o.folk)) || this.king;
+    this.talk.wish(id, who);
+  }
+
+  decide(id, index) {
+    const choice = PETITION[id].choices[index];
+    const why = this.kingdom.blocked(choice, this.gold);
+    if (why) {
+      this.hud.message(why);
+      return false;
+    }
+    const who = this.folk.list.find((a) => a.petition === id);
+    if (!this.kingdom.decide(id, index, this.gold)) return false;
+    this.gold = Math.max(0, this.gold + (choice.gold || 0));
+    if (choice.build) this.order(choice.build);
+    if (choice.soldier) this.enlist(choice.soldier);
+    if (choice.heal) for (const a of [this.king, ...this.army()]) a.hp = a.maxHp;
+    if (choice.fair) this.celebrate();
+    const happy = choice.happy || 0;
+    if (who) {
+      who.petition = null;
+      who.folk.spot = null;
+      const sex = who.kind === 'woman' ? 'f' : 'm';
+      if (happy > 2) who.anim.play('cheer', 1, true);
+      this.talk.say(`${happy >= 0 ? 'c_thanks' : 'c_upset'}_${sex}`, who, { delay: 0.4, urgent: true });
+    }
+    this.hud.message(happy > 0 ? `Khushi +${happy}` : happy < 0 ? `Khushi −${-happy}` : 'Faisla ho gaya');
+    this.save();
+    return true;
+  }
+
+  enlist(kind) {
+    if (this.army().length >= this.maxArmy) return;
+    const a = this.addSoldier(kind);
+    this.reform();
+    this.regroup(a);
+  }
+
+  holdFair() {
+    const why = this.kingdom.fairRefusal(this.gold);
+    if (why) {
+      this.hud.message(why);
+      return false;
+    }
+    this.gold -= this.kingdom.holdFair(this.gold);
+    this.celebrate();
+    this.save();
+    return true;
+  }
+
+  celebrate() {
+    this.festival = 45;
+    for (const a of this.folk.list) a.folk.spot = null;
+    this.audio.sting('victory');
+    this.audio.crowd('cheer', 0.8, SITES.village);
+    this.hud.banner('Mela!', 'Devgarh mein jashn ho raha hai');
+  }
+
+  // a present from the king's own hand
+  gift(a) {
+    if (this.gold < 10 || a.folk.gift === this.kingdom.day) return;
+    this.gold -= 10;
+    a.folk.gift = this.kingdom.day;
+    a.folk.mood = Math.min(30, a.folk.mood + 12);
+    this.kingdom.happiness = Math.min(100, this.kingdom.happiness + 0.6);
+    a.anim.play('cheer', 1, true);
+    this.audio.play('coin', 0.8);
+    this.talk.say(a.kind === 'woman' ? 'c_thanks_f' : 'c_thanks_m', a, { urgent: true });
+  }
+
+  // daybreak: the accounts are made up
+  dawn() {
+    const r = this.kingdom.newDay(this.army().length);
+    this.gold = Math.max(0, this.gold + r.gold);
+    this.hud.banner(`Din ${r.day}`, `Sona ${r.gold >= 0 ? '+' : '−'}${Math.abs(r.gold)} · Anaj ${r.food >= 0 ? '+' : '−'}${Math.abs(r.food)} · Khushi ${Math.round(this.kingdom.happiness)}`);
+    this.audio.play('coin', 0.7, { delay: 0.6 });
+    for (const e of r.events) {
+      if (e.news) this.news(e.news);
+      if (e.soldier) this.enlist(e.soldier);
+    }
+    if (r.arrived > 0) this.news(`${r.arrived} naye log Devgarh mein basne aaye`);
+    if (r.arrived < 0) this.news(`${-r.arrived} log rajya chhod gaye`);
+    if (this.kingdom.food <= 0) this.news('Kothaar khaali hain! Khet lagwayein');
+    if (this.kingdom.happiness < 15) this.news('Praja baghawat par utar aayi hai!');
+    if (r.wishes) this.news(`Darbar mein ${r.wishes} nayi fariyaad`);
+    this.talk.say('c_dawn', this.talk.speaker(manly), { delay: 2.5 });
+    this.save();
+  }
+
+  realm(dt) {
+    const k = this.kingdom, king = this.king;
+    const dark = night(k.hour);
+    if (k.advance(dt)) this.dawn();
+    if (!dark && night(k.hour)) this.talk.say('c_night', this.talk.speaker(manly));
+    this.festival = Math.max(0, this.festival - dt);
+
+    const finished = k.work(dt);
+    this.hammerIn -= dt;
+    for (const b of k.buildings) {
+      if (b.done >= 1 && !finished.includes(b)) continue;
+      this.construction.progress(b);
+      if (b.done >= 1) continue;
+      const p = plotPlace(b.plot);
+      if (this.hammerIn <= 0 && Math.hypot(p.x - king.x, p.z - king.z) < 45) {
+        this.hammerIn = rand(0.45, 0.9);
+        this.audio.at(Math.random() < 0.6 ? 'wood' : 'blade', p, 0.35, { rate: rand(0.7, 0.9) });
+        this.effects.dust(p.x + rand(-3, 3), this.terrain.ground(p.x, p.z), p.z + rand(-3, 3), 3, 0.8);
+      }
+    }
+    for (const b of finished) {
+      this.news(`${BUILDINGS[b.type].label} tayyar ho gaya`);
+      this.audio.play('horn', 0.35);
+      this.talk.say('c_built', this.talk.speaker((a) => a.kind === 'mason') || this.talk.speaker(manly), { delay: 1 });
+      this.save();
+    }
+    this.towers(dt);
+
+    // the first petitioner waits for the king to come home
+    if ((this.wishIn -= dt) <= 0) {
+      this.wishIn = 70;
+      const home = Object.values(SITES).some((s) => s.team === 0 && Math.hypot(king.x - s.x, king.z - s.z) < s.r + 20);
+      if (home && !this.danger && !k.pending.length && k.hear(1)) this.news('Ek fariyaadi aapse milna chahta hai (Darbar)');
+    }
+  }
+
+  // archers on the watchtowers shoot at whoever comes near
+  towers(dt) {
+    if ((this.towerIn -= dt) > 0) return;
+    this.towerIn = 1.3;
+    for (const view of this.construction.views.values()) {
+      if (view.b.type !== 'burj' || view.b.done < 1) continue;
+      const foe = this.nearest(view.x, view.z, 38, 1);
+      if (!foe || foe.rout) continue;
+      const from = { x: view.x, y: view.y + view.height * 0.86, z: view.z };
+      const owner = { ...from, team: 0, high: true, dead: true, stats: {}, type: { pierces: true }, look: { blood: 0 } };
+      // lead a moving man, as the bowmen do
+      const lead = (foe.body.speed * Math.hypot(foe.x - from.x, foe.z - from.z)) / 34;
+      const to = { x: foe.x + Math.sin(foe.yaw) * lead, y: foe.y + (foe.mount ? 2 : 1.2), z: foe.z + Math.cos(foe.yaw) * lead };
+      this.effects.shoot(from, to, 34, 0, 24, owner, 0.018);
+      this.audio.at('bow', view, 0.6);
+    }
   }
 
   canRecruit() {
@@ -498,7 +707,7 @@ export class Game {
 
   separate() {
     for (const a of this.actors) {
-      if (a.dead) continue;
+      if (a.dead || a.indoors) continue;
       const b = a.body;
       const ra = a.mount ? 0.75 : a.radius;
       // men with drawn swords need more room than men on the march
@@ -542,7 +751,7 @@ export class Game {
     for (let i = this.actors.length - 1; i >= 0; i--) {
       const a = this.actors[i];
       if (a.rout && !a.dead && (this.time - a.routAt > 16 || dist(a, k) > 90) && dist(a, k) > 26) { this.actors.splice(i, 1); continue; }
-      const awake = a.soldier || a === k || a.raid || a.camp?.alert > 0 || (a.x - k.x) ** 2 + (a.z - k.z) ** 2 < 150 * 150;
+      const awake = a.soldier || a === k || a.raid || (a.folk && this.raidCamp?.sack) || a.camp?.alert > 0 || (a.x - k.x) ** 2 + (a.z - k.z) ** 2 < 150 * 150;
       if (a.dead) {
         a.deadTime += dt;
         if (a.shove) {
@@ -559,10 +768,11 @@ export class Game {
         }
         continue;
       }
-      if (!awake) continue;
+      if (!awake || a.indoors) continue;
       updateActor(this, a, dt);
       a.sync();
     }
+    this.folk.tick(dt);
     this.updateHorses(dt);
     this.warfare(dt);
     this.separate();
@@ -572,7 +782,7 @@ export class Game {
       h.animate(dt);
     }
     for (const a of this.actors) {
-      if (a.dead) continue;
+      if (a.dead || a.indoors) continue;
       if (a.mount) a.sync();
       else a.y = this.terrain.ground(a.x, a.z);
       a.animate(dt);
@@ -583,6 +793,7 @@ export class Game {
     k.compose();
     this.effects.follow(k, dt);
     this.economy(dt);
+    this.realm(dt);
     this.raid(dt);
     if (k.dead && (this.respawnIn -= dt) <= 0) this.respawn();
   }
@@ -590,6 +801,10 @@ export class Game {
   // fresh wounds pump with the heartbeat, weaker each time
   bleed(dt) {
     for (const a of this.actors) {
+      if (!a.dead && !a.stats.civil && a.hp < a.maxHp * 0.45 && a.body.speed > 0.5 && (a.drip = (a.drip || 0) - dt) <= 0) {
+        a.drip = rand(0.2, 0.55);
+        if (Math.hypot(a.x - this.king.x, a.z - this.king.z) < 30) this.effects.stain(a.x + rand(-0.2, 0.2), a.z + rand(-0.2, 0.2), rand(0.16, 0.36), Math.random() < 0.5 ? 2 : 3);
+      }
       const w = a.wound;
       if (!w || (w.t -= dt) <= 0) { a.wound = null; continue; }
       if ((w.next -= dt) > 0 || Math.hypot(a.x - this.king.x, a.z - this.king.z) > 26) continue;
@@ -666,11 +881,6 @@ export class Game {
   }
 
   economy(dt) {
-    this.income += dt;
-    if (this.income > 30) {
-      this.income = 0;
-      this.gold += 8 + this.captured.size * 8;
-    }
     // rest at home: wounds close
     const k = this.king;
     const calm = this.time - (k.hurtAt || -99) > 7;
@@ -699,6 +909,7 @@ export class Game {
     this.raidLoot = 0;
     this.audio.play('nhorn', 0.9);
     this.hud.banner(title, sub);
+    if (this.kingdom.count('burj')) this.news('Burj se awaaz aayi: dushman dikh gaya!');
     return band;
   }
 
@@ -814,7 +1025,7 @@ export class Game {
       h.compose();
       add(h, 2.6);
     }
-    for (const a of this.actors) add(a, 1.8);
+    for (const a of this.actors) if (!a.indoors) add(a, 1.8);
     list.sort((a, b) => a.d - b.d);
     let near = 0, mid = 0;
     this.contact.begin(quality.shadows > 0);
@@ -844,7 +1055,7 @@ export class Game {
     return {
       said: [...this.talk.used], forge: this.forge,
       gold: this.gold, kills: this.kills, won: this.won, weapon: this.weapon,
-      captured: [...this.captured], army, x: +this.king.x.toFixed(1), z: +this.king.z.toFixed(1),
+      captured: [...this.captured], army, kingdom: this.kingdom.snapshot(), x: +this.king.x.toFixed(1), z: +this.king.z.toFixed(1),
     };
   }
 

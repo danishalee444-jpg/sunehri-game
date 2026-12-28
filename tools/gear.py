@@ -98,6 +98,16 @@ def axe(point='weapon_R'):
             held(geom.tube([(0, -.34, 0), (0, .12, 0)], .046, 7), 'leather', point, (110, 75, 55), lods=(None, 0, 0))]
 
 
+def hoe(point='weapon_R'):
+    blade = geom.plate([(-.03, 1.30), (.34, 1.20), (.40, .98), (.30, .96), (.22, 1.14), (-.03, 1.18)], .03, lambda u, v, w: (u, v, w))
+    return [_haft(-.55, 1.32, .036, point), steel(tiled(blade, 'steel'), IRON, attach=point, lods=(None, None, 12))]
+
+
+def hammer(point='weapon_R'):
+    head = geom.tube([(-.2, .72, 0), (.2, .72, 0)], .11, 8)
+    return [_haft(-.2, .72, .034, point), steel(tiled(head, 'steel'), IRON, attach=point, lods=(None, 24, 12))]
+
+
 def dane_axe(point='weapon_R', royal=False):
     head = _axe_head([(-.1, 1.42), (.07, 1.43), (.2, 1.34), (.5, 1.02), (.62, 1.36), (.63, 1.66), (.54, 1.90), (.24, 1.69), (.07, 1.70), (-.1, 1.66)],
                      [.11, .11, .06, .008, .006, .006, .008, .06, .11, .11], point)

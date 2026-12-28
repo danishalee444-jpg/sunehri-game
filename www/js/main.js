@@ -12,6 +12,8 @@ import { Weather } from './world/weather.js';
 import { Vegetation } from './world/vegetation.js';
 import { Settlements } from './world/settlements.js';
 import { Collision } from './world/collision.js';
+import { Construction } from './world/construction.js';
+import { daylight } from './world/daylight.js';
 import { Game, loadSave } from './game/game.js';
 import { Player } from './game/player.js';
 import { Effects } from './game/effects.js';
@@ -20,9 +22,9 @@ import { distToPolyline } from './core/math.js';
 import { Hud } from './ui/hud.js';
 
 const UNITS = {
-  king_sword: 1, king_axe: 1, king_spear: 1, king_bow: 1, guard: 48, spearman: 48, archer: 48, rider: 48,
-  raider: 40, berserker: 24, huscarl: 36, hunter: 28, jarl: 1, norse_rider: 16, man: 12, woman: 12,
-  horse_king: 1, horse_bay: 52, horse_black: 24, sheep: 12,
+  king_sword: 1, king_axe: 1, king_spear: 1, king_bow: 1, guard: 58, spearman: 58, archer: 58, rider: 58,
+  raider: 40, berserker: 24, huscarl: 36, hunter: 28, jarl: 1, norse_rider: 16, man: 24, woman: 24,
+  farmer: 16, mason: 10, horse_king: 1, horse_bay: 60, horse_black: 24, sheep: 12,
 };
 
 const PRESETS = {
@@ -90,6 +92,8 @@ async function boot() {
   await settlements.load();
   scene.add(settlements.group);
   for (const o of vegetation.obstacles) collision.circle(o.x, o.z, o.r);
+  const construction = new Construction(settlements, terrain, collision);
+  scene.add(construction.group);
   collision.buildNav();
   await step('Kavach aur hathiyaar ban rahe hain…');
   const audio = new Sound();
@@ -163,7 +167,7 @@ async function boot() {
     location.reload();
   };
 
-  game = new Game({ contact: new Contact(scene, terrain), terrain, collision, settlements, types, effects, audio, hud });
+  game = new Game({ contact: new Contact(scene, terrain), terrain, collision, settlements, types, effects, audio, hud, construction });
   // a republished page hands its state over; otherwise use the saved game
   game.start(window.claude?.hot?.data?.gold !== undefined ? window.claude.hot.data : loadSave());
   window.claude?.hot?.snapshot?.(() => game.snapshot());
@@ -205,6 +209,8 @@ async function boot() {
         if (p === 'pause') hud.paused ? hud.close() : hud.open('pause');
         else if (p === 'map') hud.menu === 'map' ? hud.close() : hud.open('map');
         else if (p === 'recruit') hud.menu === 'recruit' ? hud.close() : hud.open('recruit');
+        else if (p === 'court') hud.menu === 'court' ? hud.close() : hud.court.open();
+        else if (p === 'use' && !hud.paused) hud.court.use();
       }
     }
     if (running && !hud.paused && !document.hidden) {
@@ -221,6 +227,7 @@ async function boot() {
     terrain.update(camera.position, preset.view);
     vegetation.update(time, camera, k);
     settlements.update(time, camera.position, preset.view);
+    construction.update(time, camera.position, preset.view, daylight.dark);
     game.render(camera, preset);
     renderer.render(scene, camera);
     hud.update(running ? dt : 0, player);

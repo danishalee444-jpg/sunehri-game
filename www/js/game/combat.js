@@ -74,7 +74,8 @@ function strike(game, a) {
   const arc = isKing ? (a.mount ? 2.2 : 1.25) : 0.95;
   const victims = [];
   game.hash.near(a.x, a.z, reach + 0.6, (o) => {
-    if (o.team === a.team || o.dead || o.stats.civil) return;
+    // a townsman is only ever struck by the man who picked him out
+    if (o.team === a.team || o.dead || (o.stats.civil && (o !== a.target || isKing))) return;
     const d = dist(a, o) - (o.mount ? 0.6 : 0);
     if (d > reach || (d > 0.8 && Math.abs(angleDiff(a.yaw, bearing(a, o))) > arc)) return;
     victims.push({ o, d: o === a.target ? -1 : d });
@@ -117,7 +118,8 @@ export function damage(game, v, amount, from, { breaks = false, heavy = false, a
   if (v.dead) return;
   const king = game.king, near = v === king || from === king;
   if (v === king && king.dodge > 0) return;
-  const facing = from && Math.abs(angleDiff(v.yaw, bearing(v, from))) < 1.35;
+  // a shield held in front is no use against an arrow from a tower overhead
+  const facing = from && !from.high && Math.abs(angleDiff(v.yaw, bearing(v, from))) < 1.35;
   const free = !v.action && !(v.reel > 0) && !(v.down > 0);
   const guarded = v.blocking && facing;
   const chance = (v.stats.block || 0) * (v.wall ? 2.4 : 1) * (v.target === from || arrow ? 1 : 0.4);

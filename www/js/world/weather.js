@@ -2,9 +2,9 @@
 import * as THREE from 'three';
 import { clamp, lerp, rand } from '../core/math.js';
 import { SITES } from './layout.js';
+import { daylight, setHour } from './daylight.js';
 
 const DROPS = 1500, BOX = 24;
-const CLEAR = { sun: new THREE.Color(0xffe7c2), fog: new THREE.Color(0x9fb0bb) };
 const STORM = { sun: new THREE.Color(0xb9c6d6), fog: new THREE.Color(0x5b666f) };
 
 export class Weather {
@@ -18,7 +18,6 @@ export class Weather {
     this.flash = 0;
     this.bolt = 9;
     this.hemi = scene.children.find((o) => o.isHemisphereLight);
-    this.base = { hemi: this.hemi.intensity, sun: env.sun.intensity };
     const pos = new Float32Array(DROPS * 6), end = new Float32Array(DROPS * 2);
     for (let i = 0; i < DROPS; i++) {
       const p = [Math.random() * BOX, Math.random() * BOX, Math.random() * BOX];
@@ -72,13 +71,15 @@ export class Weather {
     const f = this.flash > 0 ? this.flash * (Math.sin(this.flash * 40) > -0.2 ? 1 : 0.2) : 0;
 
     const g = this.gloom;
-    this.env.sun.intensity = this.base.sun * lerp(1, 0.42, g) + f * 1.5;
-    this.env.sun.color.copy(CLEAR.sun).lerp(STORM.sun, g);
-    this.hemi.intensity = this.base.hemi * lerp(1, 0.8, g) + f * 2.2;
-    this.env.fog.color.copy(CLEAR.fog).lerp(STORM.fog, g);
+    const day = setHour(game.kingdom.hour);
+    this.env.sun.intensity = day.sun * lerp(1, 0.42, g) + f * 1.5;
+    this.env.sun.color.copy(day.sunColor).lerp(STORM.sun, g * (1 - day.dark));
+    this.hemi.intensity = day.hemi * lerp(1, 0.8, g) + f * 2.2;
+    this.env.fog.color.copy(day.fog).lerp(STORM.fog, g * (1 - day.dark));
     this.env.fog.far = this.env.view * lerp(1, 0.72, g);
     this.env.fog.near = this.env.view * lerp(0.36, 0.14, g);
-    this.scene.backgroundIntensity = lerp(1, 0.42, g) + f * 0.6;
+    this.scene.backgroundIntensity = day.sky * lerp(1, 0.42, g) + f * 0.6;
+    this.env.water.material.uniforms.light.value = day.sky;
 
     this.streaks.visible = this.rain > 0.02;
     if (this.streaks.visible) {

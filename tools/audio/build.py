@@ -263,8 +263,10 @@ def beds():
     G['village'] = [master(loopify(two(st('ambient/building/amb_farm*.ogg')), 8.2), 0.06)]
     groups_pack('beds.bin', G, 80)
 
-def voice():
-    meta = json.load(open(VOICE + 'meta.json')); clips, lines = [], []
+def court(): voice('court.json', 'court.bin')
+
+def voice(source='meta.json', name='voice.bin'):
+    meta = json.load(open(VOICE + source)); clips, lines = [], []
     throat = {}
     for m in meta:
         x = load(f'{VOICE}{m["id"]}.wav'); cat, sid = m['cat'], m['sid']; i = int(m['id'].rsplit('_', 1)[1])
@@ -274,11 +276,12 @@ def voice():
         elif cat[0] == 'n': p, d, g = (0.92, 0.86, 0.97, 0.89, 1.02, 0.83)[i % 6], 2.6, 0.32 + 0.06 * (i % 3)
         elif cat[0] == 's': p, d, g = (1.0, 0.92, 1.07, 0.96, 1.12, 0.88, 1.03)[(i * 3 + sid) % 7], 2.4, 0.12
         else: p, d, g = (1.0, 0.94, 1.05)[i % 3], 1.6, 0
+        if cat[0] in 'cp': p, d, g, calm = (1.0, 0.95, 1.05, 0.98)[i % 4], 1.3, 0, True      # townsfolk speak, they do not roar
         if calm: y = shout(x, p, 1.1, 0, True); y *= 0.75
         elif last: y = shout(x, p * 0.96, 1.4, 0.15, True, 0.6); y *= 0.9
         else: y = shout(x, p * 1.04, d, g)
         clips.append(y); lines.append([cat, m['sub'], round(len(y) / SR, 2)])
-    pack('voice.bin', dict(lines=lines), clips, 48)
+    pack(name, dict(lines=lines), clips, 48)
 
 def music():
     want = dict(peace=['Highland_Mist', 'Northern_Frontier', 'Mountain_Idyll'], tension=['Harsh_Lands_Rugged_People', 'Midwinter'],

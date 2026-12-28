@@ -1,7 +1,8 @@
 // On-screen information, buttons and menus.
 import { Minimap } from './minimap.js';
-import { COSTS, LABELS, MAX_ARMY, FORGE } from '../game/world.js';
+import { COSTS, LABELS, FORGE } from '../game/world.js';
 import { SITES } from '../world/layout.js';
+import { Court } from './court.js';
 
 const $ = (id) => document.getElementById(id);
 const GUIDE = ['jungle', 'harbour', 'pass', 'jarl'];
@@ -45,6 +46,7 @@ export class Hud {
   attach(game, vegetation) {
     this.game = game;
     this.map = new Minimap(game, vegetation);
+    this.court = new Court(this, game);
     this.weapon(game.king.weapon, true);
     $('hud').hidden = false;
   }
@@ -57,6 +59,9 @@ export class Hud {
     t.classList.add('show');
     this.toastTimer = 3.4;
   }
+
+  // tidings of the realm, shown one after another
+  news(text) { (this.tidings ||= []).push(text); }
 
   // lessons for the first battle, one after another
   hints(list) { this.lessons = list.map(([after, text]) => ({ after, text })); }
@@ -136,6 +141,7 @@ export class Hud {
     p.hidden = false;
     p.className = `modal ${this.menu}`;
     const head = (title) => `<header><h2>${title}</h2><button data-do="close" aria-label="Band karein">✕</button></header>`;
+    if (this.court?.handles(this.menu)) return this.court.render(p, head);
     if (this.menu === 'pause') {
       const q = this.settings.quality;
       p.innerHTML = `<div class="card">${head('Rukiye, Maharaj')}
@@ -148,7 +154,8 @@ export class Hud {
           <p><b>Phone:</b> baayein taraf angootha ghumaakar chaliye, daayein taraf swipe karke camera. Buttons se waar, bachav, dhaal, ghoda aur hathiyaar.</p>
           <p><b>Ladai:</b> lagataar teesra waar sabse bhaari hota hai. Dushman ke waar se theek pehle dhaal uthaiye to woh ladkhada jaata hai; tab palat kar maariye.</p>
           <p><b>Fauj:</b> <i>Dhaal-deewar</i> teeron aur hamle ko rokti hai. <i>Teer-varsha</i> sabse ghani bheed par girti hai. <i>Gheraav</i> mein ghudsawar peeche se toot padte hain.</p>
-          <p><b>Keyboard:</b> WASD chalna · Shift dheere · J/Space/click waar · K/right-click dhaal · C bachav · E ghoda · Q hathiyaar · 1–6 fauj ke hukm · R bharti · M naksha.</p></details>
+          <p><b>Rajya:</b> <i>Darbar</i> mein lagaan, farmaish, nirmaan aur mela. Gaon mein khaali nishaan par khade hokar imaarat banwaiye; logon ke paas jaakar baat kijiye. Har subah hisaab hota hai.</p>
+          <p><b>Keyboard:</b> F baat/kaam · T darbar · WASD chalna · Shift dheere · J/Space/click waar · K/right-click dhaal · C bachav · E ghoda · Q hathiyaar · 1–6 fauj ke hukm · R bharti · M naksha.</p></details>
         <details><summary>Credits</summary>
           <p>Viking imaaratein, ped, insaanon ki animation, hathiyaaron aur yuddh ki awaazein, sangeet: <b>Wildfire Games</b> (0 A.D.), <a href="http://www.wildfiregames.com/" target="_blank" rel="noopener">wildfiregames.com</a>,
           licence <a href="http://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>. Is game ke liye convert aur badle gaye hain; badle hue art par bhi yahi licence hai.
@@ -163,9 +170,9 @@ export class Hud {
       const army = g.army();
       const near = g.canRecruit();
       p.innerHTML = `<div class="card">${head('Fauj ki Bharti')}
-        <p class="sub">${near ? `Sona: <b>${g.gold}</b> · Fauj: <b>${army.length}/${MAX_ARMY}</b>` : 'Bharti sirf apne Qile ya Devgarh Gaon mein hoti hai.'}</p>
-        <div class="units">${Object.keys(COSTS).map((k) => `<button data-do="recruit" data-v="${k}" ${!near || g.gold < COSTS[k] || army.length >= MAX_ARMY ? 'disabled' : ''}>
-          <b>${LABELS[k]}</b><span>${army.filter((a) => a.kind === k).length} maujood</span><i>${COSTS[k]} sona</i></button>`).join('')}</div>
+        <p class="sub">${near ? `Sona: <b>${g.gold}</b> · Fauj: <b>${army.length}/${g.maxArmy}</b>` : 'Bharti sirf apne Qile ya Devgarh Gaon mein hoti hai.'}</p>
+        <div class="units">${Object.keys(COSTS).map((k) => `<button data-do="recruit" data-v="${k}" ${!near || g.gold < g.price(k) || army.length >= g.maxArmy ? 'disabled' : ''}>
+          <b>${LABELS[k]}</b><span>${army.filter((a) => a.kind === k).length} maujood</span><i>${g.price(k)} sona</i></button>`).join('')}</div>
         <h3>Lohaar</h3><div class="units">${['blade', 'mail'].map((k) => {
     const level = g.forge[k], cost = FORGE.costs[level];
     return `<button data-do="forge" data-v="${k}" ${!near || cost === undefined || g.gold < cost ? 'disabled' : ''}><b>${FORGE[k].label} ${'★'.repeat(level)}</b><span>${FORGE[k].note}</span><i>${cost === undefined ? 'Poora ho gaya' : `${cost} sona`}</i></button>`;
@@ -189,6 +196,7 @@ export class Hud {
     }
     const act = b.dataset.do;
     if (act === 'close') return this.close();
+    if (act.startsWith('k-')) return this.court.click(act, b.dataset.v);
     if (act === 'quality') this.settings.setQuality(b.dataset.v);
     else if (act === 'sound') this.audio.setMuted(!this.audio.muted);
     else if (act === 'fullscreen') this.settings.fullscreen();
@@ -237,6 +245,7 @@ export class Hud {
   update(dt, player) {
     this.toastTimer -= dt;
     if (this.lessons?.length && (this.lessons[0].after -= dt) <= 0) this.message(this.lessons.shift().text);
+    if (this.tidings?.length && this.toastTimer <= -0.3) this.message(this.tidings.shift());
     this.bannerTimer -= dt;
     if ((this.sayTimer -= dt) <= 0) $('say').classList.remove('show');
     if (this.toastTimer <= 0) $('toast').classList.remove('show');
@@ -254,6 +263,7 @@ export class Hud {
     $('sta').style.width = `${k.stamina}%`;
     $('gold').textContent = g.gold;
     $('armyCount').textContent = g.army().length;
+    this.court.chips($);
     $('recruitBtn').hidden = !g.canRecruit();
     for (const c of ['follow', 'charge', 'hold', 'wall']) $(`cmd-${c}`).classList.toggle('on', g.command === c);
     $('cmd-volley').classList.toggle('on', !!g.volley);

@@ -42,7 +42,7 @@ if mode != 'cdn':
 files += [f'assets/units/{u}.bin' for u in units]
 files += [f'assets/kit/{n}' for n in ('color.webp', 'mask.webp', 'surf.webp', 'kit.json')]
 files += [f'assets/env/{n}.webp' for n in env] + ['assets/world/tex/detail.webp']
-files += [f'assets/audio/{n}.bin' for n in ('sfx', 'beds', 'voice', 'music')]
+files += [f'assets/audio/{n}.bin' for n in ('sfx', 'beds', 'voice', 'court', 'music')]
 for name in sorted(placed | set(trees)):
     files.append(f'assets/world/{name}.bin')
     for g in header(WWW / f'assets/world/{name}.bin')['groups']:

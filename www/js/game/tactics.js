@@ -209,8 +209,8 @@ export class Chatter {
     this.calm += 0.7;
     if (this.calm > 9 && !k.dead) {
       if (t.soldier('s_march', { every: rand(17, 34) })) return;
-      const villager = t.speaker((a) => (a.kind === 'man' || a.kind === 'woman') && Math.hypot(a.x - k.x, a.z - k.z) < 9);
-      if (villager) t.say(villager.kind === 'man' ? 'v_man' : 'v_woman', villager, { every: 14 });
+      const villager = t.speaker((a) => a.folk && Math.hypot(a.x - k.x, a.z - k.z) < 9);
+      if (villager) t.say(villager.kind === 'woman' ? 'v_woman' : 'v_man', villager, { every: 14 });
     }
   }
 }

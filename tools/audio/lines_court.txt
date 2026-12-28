@@ -1,0 +1,153 @@
+# category|spoken (Devanagari)|subtitle    (petitions are read from www/js/game/petitions.js)
+c_good_m|आपके राज में चैन की नींद आती है, महाराज।|Aapke raj mein chain ki neend aati hai, Maharaj.
+c_good_m|ऐसा राजा बड़े भाग्य से मिलता है।|Aisa raja bade bhaagya se milta hai.
+c_good_m|इस बरस घर में खूब रौनक है।|Is baras ghar mein khoob raunak hai.
+c_good_m|महाराज की जय! सब कुशल मंगल है।|Maharaj ki jai! Sab kushal mangal hai.
+c_good_m|कल ही बेटी को नया लहंगा दिलाया है।|Kal hi beti ko naya lehenga dilaya hai.
+c_good_m|आपने हमारी सुन ली, और क्या चाहिए।|Aapne hamari sun li, aur kya chahiye.
+c_good_m|देवगढ़ पहले कभी इतना आबाद नहीं था।|Devgarh pehle kabhi itna aabaad nahi tha.
+c_good_m|काम भी है, रोटी भी है, महाराज।|Kaam bhi hai, roti bhi hai, Maharaj.
+c_good_m|शाम को चौपाल पर आपकी ही बातें होती हैं।|Shaam ko chaupal par aapki hi baatein hoti hain.
+c_good_m|मेरे पिता कहते थे, अच्छा राज लौटेगा। लौट आया।|Mere pita kehte the, achchha raj lautega. Laut aaya.
+c_good_m|आज तो मन गीत गाने को करता है।|Aaj to man geet gaane ko karta hai.
+c_good_m|आइए महाराज, गुड़ खाते जाइए।|Aaiye Maharaj, gud khaate jaiye.
+c_good_f|भगवान आपका सिंहासन अटल रखे।|Bhagwan aapka singhasan atal rakhe.
+c_good_f|अब रात को दरवाज़ा खुला छोड़कर सो जाते हैं।|Ab raat ko darwaaza khula chhodkar so jaate hain.
+c_good_f|मेरे बच्चे हँसते-खेलते हैं, और क्या माँगूँ।|Mere bachche hanste-khelte hain, aur kya maangoon.
+c_good_f|आपके लिए आज मन्नत का धागा बाँधा है।|Aapke liye aaj mannat ka dhaaga baandha hai.
+c_good_f|घर में अनाज भरा है, महाराज।|Ghar mein anaj bhara hai, Maharaj.
+c_good_f|आप आए तो गली में उजाला हो गया।|Aap aaye to gali mein ujaala ho gaya.
+c_good_f|औरतें अब बेफ़िक्र होकर कुएँ तक जाती हैं।|Auratein ab befikr hokar kuen tak jaati hain.
+c_good_f|मेरी माँ आपको रोज़ दुआ देती है।|Meri maa aapko roz dua deti hai.
+c_good_f|इस बार तीज धूम से मनाएँगे।|Is baar Teej dhoom se manayenge.
+c_good_f|हमारे राजा जैसा कोई नहीं।|Hamare raja jaisa koi nahi.
+c_good_f|थोड़ा खीर बनाई है, चखेंगे महाराज?|Thodi kheer banayi hai, chakhenge Maharaj?
+c_good_f|आपका घोड़ा देखने बच्चे दौड़े आते हैं।|Aapka ghoda dekhne bachche daude aate hain.
+c_ok_m|ठीक ही चल रहा है, महाराज।|Theek hi chal raha hai, Maharaj.
+c_ok_m|मेहनत करते हैं, पेट भर जाता है।|Mehnat karte hain, pet bhar jaata hai.
+c_ok_m|कभी धूप, कभी छाँव। यही जीवन है।|Kabhi dhoop, kabhi chhaon. Yahi jeevan hai.
+c_ok_m|इस बार बारिश वक़्त पर हो जाए तो अच्छा।|Is baar baarish waqt par ho jaaye to achchha.
+c_ok_m|बाज़ार में दाम थोड़े चढ़े हुए हैं।|Bazaar mein daam thode chadhe hue hain.
+c_ok_m|उत्तर की खबरें सुनकर फ़िक्र होती है।|Uttar ki khabrein sunkar fikr hoti hai.
+c_ok_m|छत पुरानी है, पर अभी टिकी है।|Chhat puraani hai, par abhi tiki hai.
+c_ok_m|बस आपकी नज़र बनी रहे।|Bas aapki nazar bani rahe.
+c_ok_m|शिकायत नहीं है, पर आस ज़्यादा थी।|Shikayat nahi hai, par aas zyada thi.
+c_ok_m|सिपाही दिखते हैं तो हिम्मत रहती है।|Sipahi dikhte hain to himmat rehti hai.
+c_ok_f|गुज़ारा हो जाता है, महाराज।|Guzaara ho jaata hai, Maharaj.
+c_ok_f|सुबह से शाम तक काम ही काम है।|Subah se shaam tak kaam hi kaam hai.
+c_ok_f|तेल महँगा हो गया है, बाकी सब ठीक।|Tel mehnga ho gaya hai, baaki sab theek.
+c_ok_f|बच्चों की पढ़ाई का कुछ सोचिए कभी।|Bachchon ki padhai ka kuchh sochiye kabhi.
+c_ok_f|बस लड़ाई जल्दी खत्म हो जाए।|Bas ladai jaldi khatm ho jaaye.
+c_ok_f|अपनी झोपड़ी है, वही महल है।|Apni jhopdi hai, wahi mahal hai.
+c_ok_f|पड़ोसन से झगड़ा है, राज से नहीं।|Padosan se jhagda hai, raj se nahi.
+c_ok_f|आप खुश रहें, हम भी रह लेंगे।|Aap khush rahein, hum bhi reh lenge.
+c_ok_f|कल रात फिर कुत्ते बहुत भौंके।|Kal raat phir kutte bahut bhaunke.
+c_ok_f|इस साल सूत अच्छा कता है।|Is saal soot achchha kata hai.
+c_bad_m|चूल्हा दो दिन से ठंडा पड़ा है।|Chulha do din se thanda pada hai.
+c_bad_m|लगान देने को बर्तन तक बेच दिए।|Lagaan dene ko bartan tak bech diye.
+c_bad_m|महल में दीये जलते हैं, हमारे घर में अँधेरा।|Mahal mein diye jalte hain, hamare ghar mein andhera.
+c_bad_m|अब सहा नहीं जाता, महाराज।|Ab saha nahi jaata, Maharaj.
+c_bad_m|सोच रहा हूँ, गाँव छोड़ दूँ।|Soch raha hoon, gaon chhod doon.
+c_bad_m|राजा का काम प्रजा को देखना भी है।|Raja ka kaam praja ko dekhna bhi hai.
+c_bad_m|झुककर सलाम करूँ, या रोटी माँगूँ?|Jhukkar salaam karoon, ya roti maangoon?
+c_bad_m|हमारी पीठ टूट गई, आपको खबर भी है?|Hamari peeth toot gayi, aapko khabar bhi hai?
+c_bad_m|पहले वाले दिन बेहतर थे।|Pehle wale din behtar the.
+c_bad_m|चौपाल में गुस्सा बढ़ रहा है।|Chaupal mein gussa badh raha hai.
+c_bad_f|बच्चे पूछते हैं, रोटी कब मिलेगी।|Bachche poochhte hain, roti kab milegi.
+c_bad_f|गहने गिरवी रख दिए, अब क्या रखें?|Gehne girvi rakh diye, ab kya rakhein?
+c_bad_f|आपको हमारे आँसू दिखते नहीं?|Aapko hamare aansoo dikhte nahi?
+c_bad_f|मायके लौट जाने को जी करता है।|Maayke laut jaane ko jee karta hai.
+c_bad_f|डर के मारे रात भर जागती हूँ।|Darr ke maare raat bhar jaagti hoon.
+c_bad_f|फटी साड़ी में जाड़ा कैसे कटे?|Phati saadi mein jaada kaise kate?
+c_bad_f|हमने आपसे बड़ी आस लगाई थी।|Humne aapse badi aas lagayi thi.
+c_bad_f|मुँह से क्या कहूँ, हालत देख लीजिए।|Munh se kya kahoon, haalat dekh lijiye.
+c_bad_f|ऐसे जीने से तो मर जाना भला।|Aise jeene se to mar jaana bhala.
+c_bad_f|पहले खिलाइए, फिर जय बुलवाइए।|Pehle khilaiye, phir jai bulwaiye.
+c_farm|मिट्टी अच्छी है, बस पानी मिलता रहे।|Mitti achchhi hai, bas paani milta rahe.
+c_farm|गेहूँ की बालियाँ देखिए, सोना हैं सोना।|Gehun ki baaliyan dekhiye, sona hain sona.
+c_farm|सूरज से पहले खेत पहुँच जाता हूँ।|Sooraj se pehle khet pahunch jaata hoon.
+c_farm|टिड्डी का डर है इस महीने।|Tiddi ka darr hai is mahine.
+c_farm|हल की मूठ से हाथ पत्थर हो गए।|Hal ki mooth se haath patthar ho gaye.
+c_farm|एक और खेत मिले तो दुगना उगा दूँ।|Ek aur khet mile to dugna uga doon.
+c_farm|बीज बचाकर रखा है अगली बुवाई को।|Beej bachakar rakha hai agli buwai ko.
+c_farm|धरती माँ है, कभी खाली नहीं लौटाती।|Dharti maa hai, kabhi khaali nahi lautaati.
+c_mason|पत्थर पर पत्थर, ऐसे ही राज बनता है।|Patthar par patthar, aise hi raj banta hai.
+c_mason|नींव गहरी हो तो घर सौ साल चलता है।|Neev gehri ho to ghar sau saal chalta hai.
+c_mason|हुकुम दीजिए, अगली इमारत कहाँ उठानी है?|Hukum dijiye, agli imaarat kahan uthani hai?
+c_mason|लकड़ी सूखी मिले तो काम जल्दी हो।|Lakdi sookhi mile to kaam jaldi ho.
+c_mason|इन हाथों ने आधा देवगढ़ खड़ा किया है।|In haathon ne aadha Devgarh khada kiya hai.
+c_mason|हथौड़ा चलता रहे तो घर चलता रहे।|Hathauda chalta rahe to ghar chalta rahe.
+c_mason|दीवार टेढ़ी निकली तो नाम कटेगा मेरा।|Deewar tedhi nikli to naam katega mera.
+c_mason|किले की पुरानी दीवार में दरार देखी है।|Qile ki puraani deewar mein daraar dekhi hai.
+c_thanks_m|धन्य हो महाराज, धन्य हो!|Dhanya ho Maharaj, dhanya ho!
+c_thanks_m|यह एहसान सात पीढ़ी याद रखेंगी।|Yeh ehsaan saat peedhi yaad rakhengi.
+c_thanks_m|आपने मेरी लाज रख ली।|Aapne meri laaj rakh li.
+c_thanks_m|जान हाज़िर है, जब चाहें माँग लें।|Jaan haazir hai, jab chaahein maang lein.
+c_thanks_m|न्याय हो तो ऐसा!|Nyay ho to aisa!
+c_thanks_m|पूरा गाँव आज आपका गुण गाएगा।|Poora gaon aaj aapka gun gaayega.
+c_thanks_m|मेरा बोझ उतर गया, महाराज।|Mera bojh utar gaya, Maharaj.
+c_thanks_m|जय हो देवगढ़ के राजा की!|Jai ho Devgarh ke raja ki!
+c_thanks_m|खाली हाथ आया था, भरे मन से जाता हूँ।|Khaali haath aaya tha, bhare man se jaata hoon.
+c_thanks_m|आपकी तलवार और आपका दिल, दोनों बड़े हैं।|Aapki talwar aur aapka dil, dono bade hain.
+c_thanks_f|आप तो हमारे पिता समान हैं।|Aap to hamare pita samaan hain.
+c_thanks_f|भगवान आपको हज़ार बरस जिए।|Bhagwan aapko hazaar baras jiye.
+c_thanks_f|आज घर में घी का दीया जलेगा।|Aaj ghar mein ghee ka diya jalega.
+c_thanks_f|आँखें भर आईं, महाराज।|Aankhein bhar aayin, Maharaj.
+c_thanks_f|आपने एक माँ की पुकार सुन ली।|Aapne ek maa ki pukaar sun li.
+c_thanks_f|झोली भर दी आपने।|Jholi bhar di aapne.
+c_thanks_f|अपने बच्चों को आपकी कहानी सुनाऊँगी।|Apne bachchon ko aapki kahani sunaungi.
+c_thanks_f|जो सोचा था, उससे बढ़कर दिया।|Jo socha tha, usse badhkar diya.
+c_thanks_f|आपकी उम्र मेरी उम्र भी लग जाए।|Aapki umar meri umar bhi lag jaaye.
+c_thanks_f|ऐसे राजा पर प्राण वार दें।|Aise raja par praan vaar dein.
+c_upset_m|खाली हाथ लौटा रहे हैं, महाराज?|Khaali haath lauta rahe hain, Maharaj?
+c_upset_m|ठीक है। भगवान देख रहा है।|Theek hai. Bhagwan dekh raha hai.
+c_upset_m|सोचा था आप सुनेंगे।|Socha tha aap sunenge.
+c_upset_m|यह कैसा इंसाफ़ हुआ?|Yeh kaisa insaaf hua?
+c_upset_m|गाँव वालों को क्या मुँह दिखाऊँ?|Gaon walon ko kya munh dikhaun?
+c_upset_m|राजा बदल गया है, लोग सच कहते थे।|Raja badal gaya hai, log sach kehte the.
+c_upset_m|जैसी आपकी मर्ज़ी।|Jaisi aapki marzi.
+c_upset_m|इतनी दूर से फ़रियाद लेकर आया था।|Itni door se fariyaad lekar aaya tha.
+c_upset_f|हाय, अब किसके दर पर जाऊँ?|Haay, ab kiske dar par jaaun?
+c_upset_f|गरीब की कौन सुनता है।|Gareeb ki kaun sunta hai.
+c_upset_f|पत्थर का दिल है आपका।|Patthar ka dil hai aapka.
+c_upset_f|अच्छा, मैं चलती हूँ।|Achchha, main chalti hoon.
+c_upset_f|आँचल फैलाया था, काँटे मिले।|Aanchal phailaya tha, kaante mile.
+c_upset_f|यह दिन मैं भूलूँगी नहीं।|Yeh din main bhoolungi nahi.
+c_upset_f|महल की दीवारें बहुत ऊँची हैं।|Mahal ki deewarein bahut oonchi hain.
+c_upset_f|भूखी आई थी, भूखी जाती हूँ।|Bhookhi aayi thi, bhookhi jaati hoon.
+c_built|लीजिए महाराज, इमारत तैयार है!|Lijiye Maharaj, imaarat taiyaar hai!
+c_built|आखिरी कील ठुक गई!|Aakhri keel thuk gayi!
+c_built|छत चढ़ गई, मिठाई बाँटो!|Chhat chadh gayi, mithai baanto!
+c_built|देखिए, कैसी शान से खड़ी है।|Dekhiye, kaisi shaan se khadi hai.
+c_built|काम पूरा हुआ, हाथ-मुँह धो लें।|Kaam poora hua, haath-munh dho lein.
+c_built|गृह प्रवेश का मुहूर्त निकलवाइए!|Grih pravesh ka muhoorat nikalwaiye!
+c_dawn|सूरज निकल आया, काम पर चलो!|Sooraj nikal aaya, kaam par chalo!
+c_dawn|मुर्गे ने बाँग दे दी, उठो सब!|Murge ne baang de di, utho sab!
+c_dawn|नया दिन मुबारक हो!|Naya din mubarak ho!
+c_dawn|रात शांति से कटी, महाराज की कृपा।|Raat shaanti se kati, Maharaj ki kripa.
+c_dawn|दुकानें खोलो, भोर हो गई!|Dukaanein kholo, bhor ho gayi!
+c_dawn|पनघट पर भीड़ लगने लगी।|Panghat par bheed lagne lagi.
+c_dawn|बैलों को चारा डालो, दिन चढ़ रहा है।|Bailon ko chaara daalo, din chadh raha hai.
+c_dawn|आज आसमान साफ़ है।|Aaj aasmaan saaf hai.
+c_night|अँधेरा हो गया, घर चलो!|Andhera ho gaya, ghar chalo!
+c_night|मशालें जला दो!|Mashaalein jala do!
+c_night|पहरेदारो, होशियार रहना!|Pehredaaro, hoshiyaar rehna!
+c_night|बच्चों को भीतर बुला लो।|Bachchon ko bheetar bula lo.
+c_night|चाँद निकल आया, दिन का हिसाब पूरा।|Chaand nikal aaya, din ka hisaab poora.
+c_night|दरवाज़े बंद कर लो।|Darwaaze band kar lo.
+c_night|आज की रात भारी न पड़े।|Aaj ki raat bhaari na pade.
+c_night|अलाव के पास बैठो, ठंड बढ़ रही है।|Alaav ke paas baitho, thand badh rahi hai.
+k_build|आज ही नींव रखो!|Aaj hi neev rakho!
+k_build|मज़बूत बनाना, पीढ़ियाँ देखेंगी।|Mazboot banana, peedhiyan dekhengi.
+k_build|राजकोष से पैसा लो, काम शुरू करो।|Rajkosh se paisa lo, kaam shuru karo.
+k_build|कारीगरों को बुलाओ!|Kaarigaron ko bulao!
+k_build|देवगढ़ को और बड़ा बनाएँगे।|Devgarh ko aur bada banayenge.
+k_build|काम में कोई कमी ना रहे।|Kaam mein koi kami na rahe.
+k_tax_up|खज़ाना भरना होगा, लगान बढ़ाओ।|Khazana bharna hoga, lagaan badhao.
+k_tax_up|जंग सस्ती नहीं होती।|Jang sasti nahi hoti.
+k_tax_up|इस बरस प्रजा को थोड़ा ज़्यादा देना होगा।|Is baras praja ko thoda zyada dena hoga.
+k_tax_up|सेना के लिए सोना चाहिए।|Sena ke liye sona chahiye.
+k_tax_down|प्रजा पर बोझ कम करो।|Praja par bojh kam karo.
+k_tax_down|लगान घटाओ, घर-घर दीये जलें।|Lagaan ghatao, ghar-ghar diye jalein.
+k_tax_down|भूखी प्रजा का राजा भी भूखा है।|Bhookhi praja ka raja bhi bhookha hai.
+k_tax_down|इस बार किसानों को साँस लेने दो।|Is baar kisaanon ko saans lene do.

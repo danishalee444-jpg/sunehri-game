@@ -34,7 +34,7 @@ export class Environment {
       transparent: true,
       fog: true,
       uniforms: THREE.UniformsUtils.merge([THREE.UniformsLib.fog, {
-        time: { value: 0 }, sunDir: { value: SUN_DIR }, sky: { value: null }, normals: { value: null }, heights: { value: null },
+        time: { value: 0 }, light: { value: 1 }, sunDir: { value: SUN_DIR }, sky: { value: null }, normals: { value: null }, heights: { value: null },
       }]),
       vertexShader: /* glsl */`
         #include <fog_pars_vertex>
@@ -48,7 +48,7 @@ export class Environment {
         }`,
       fragmentShader: /* glsl */`
         #include <fog_pars_fragment>
-        uniform float time;
+        uniform float time, light;
         uniform vec3 sunDir;
         uniform samplerCube sky;
         uniform sampler2D normals, heights;
@@ -72,7 +72,7 @@ export class Environment {
           float foam = smoothstep(0.55, 0.05, depth) * smoothstep(0.1, 0.7, a.x + b.y + 0.55 + 0.3 * sin(depth * 18.0 - time * 2.0));
           col = mix(col, vec3(0.72, 0.76, 0.74), foam * 0.6);
           float alpha = clamp(smoothstep(-0.05, 1.1, depth) * 0.82 + fres * 0.4 + foam * 0.4, 0.0, 0.96);
-          gl_FragColor = vec4(col, alpha);
+          gl_FragColor = vec4(col * max(light, 0.3), alpha);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
           #include <fog_fragment>

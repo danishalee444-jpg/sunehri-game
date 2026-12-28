@@ -399,6 +399,14 @@ RIDE_AXE = ride(R + 'idle_ready_01.dae', R + 'trot_ready.dae', R + 'gallop_ready
                 [R + f'attack_melee_0{i}.dae' for i in (1, 2, 3)], R + 'death_01.dae')
 RIDE_BOW = ride(RA + 'idle_ready.dae', R + 'trot_ready.dae', RA + 'gallop_ready.dae', [RA + 'attack_ranged_hip.dae'], RA + 'death_01.dae')
 FOOT = ('idle', 'death1', 'death2')
+CZ, GA = 'biped/citizen/', 'biped/gatherer/'
+
+
+def civil(**kw):
+    """Townsfolk: looping work and leisure, and two ways to fall when raiders reach them."""
+    c = {k: (p, True) for k, p in kw.items()}
+    c.update(death1=(I + 'death_a.dae', False), death2=(I + 'death_b.dae', False), cheer=(I + 'promotion.dae', False))
+    return c
 
 
 # ---------------------------------------------------------------- the roster
@@ -461,11 +469,23 @@ UNITS = {
     # villagers
     'man': (lambda: person(face='oval', skin='face_mid', hair='short', hair_color='brown', beard='scruffy', sleeves='natural',
                            tunic=WOOL['rust'], muscle=0.5, weight=0.5, boots=(112, 84, 62)),
-            {'idle': ('biped/citizen/idle_relax_m.dae', True), 'walk': ('biped/citizen/walk_relax_m.dae', True)}),
+            civil(idle=CZ + 'idle_relax_m.dae', idle2=CZ + 'idle_relax_m_a.dae', idle3=CZ + 'idle_relax_m_e.dae',
+                  talk=CZ + 'idle_minister_01.dae', walk=CZ + 'walk_relax_m.dae', run=CZ + 'jog_m.dae', pray=CZ + 'pray.dae')),
     'woman': (lambda: person(face='woman', female=True, hair='long', hair_color='brown', sleeves='natural', muscle=0.45, weight=0.45,
                              skirt_dress=(120, 130, 150), tunic=(130, 88, 66), apron=(212, 202, 180), trousers='natural',
                              boots=(120, 90, 66)),
-              {'idle': ('biped/citizen/idle_relax_f.dae', True), 'walk': ('biped/citizen/walk_relax_f.dae', True)}),
+              civil(idle=CZ + 'idle_relax_f.dae', idle2=CZ + 'idle_relax_f_long.dae', idle3=CZ + 'idle_relax_f_short.dae',
+                    talk=CZ + 'idle_minister_02.dae', walk=CZ + 'walk_relax_f.dae', run=CZ + 'jog_f.dae', pray=CZ + 'pray.dae',
+                    work=GA + 'gather_fruit_f.dae')),
+    'farmer': (lambda: person(face='broad', skin='face_mid', tone=(240, 226, 212), hair='short', hair_color='black', beard='scruffy',
+                              moustache=True, sleeves='natural', tunic=WOOL['green'], muscle=0.62, weight=0.5, boots=(104, 78, 56),
+                              weapons=[gear.hoe()]),
+               civil(idle=GA + 'idle_hoe_01.dae', idle2=GA + 'idle_hoe_03.dae', walk=GA + 'walk_hoe.dae', run=CZ + 'jog_m.dae',
+                     work=GA + 'farming.dae')),
+    'mason': (lambda: person(face='heavy', hair='short', hair_color='brown', beard='full', sleeves='grey', leather_vest=(124, 92, 66),
+                             tunic=WOOL['brown'], muscle=0.78, weight=0.62, bracers=True, weapons=[gear.hammer()]),
+              civil(idle=GA + 'idle_axe_01.dae', idle2=GA + 'idle_axe_03.dae', walk=GA + 'walk_axe.dae', run=CZ + 'jog_m.dae',
+                    work=CZ + 'build.dae', chop=GA + 'gather_wood.dae')),
 }
 
 if __name__ == '__main__':

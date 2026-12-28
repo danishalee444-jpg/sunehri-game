@@ -17,8 +17,10 @@ export const KINDS = {
   hunter: { type: 'hunter', hp: 80, dmg: 21, range: 30, swing: 1.6, cd: 1.7, armor: 0, walk: 1.6, run: 4.6, ranged: true },
   jarl: { type: 'jarl', hp: 2000, dmg: 52, range: 2.1, swing: 1.1, cd: 0.6, armor: 0.35, walk: 1.6, run: 4.8, size: 1.12, name: 'Jarl Ragnvald', boss: true },
   norse_rider: { type: 'norse_rider', hp: 190, dmg: 33, range: 2.4, swing: 1.0, cd: 1.0, armor: 0.2, walk: 2.2, run: 7.8, horse: 'horse_black' },
-  man: { type: 'man', hp: 40, walk: 1.1, run: 3.5, civil: true },
-  woman: { type: 'woman', hp: 40, walk: 1.0, run: 3.2, civil: true },
+  man: { type: 'man', hp: 40, walk: 1.5, run: 3.5, civil: true },
+  woman: { type: 'woman', hp: 40, walk: 1.4, run: 3.2, civil: true },
+  farmer: { type: 'farmer', hp: 45, walk: 1.6, run: 3.6, civil: true },
+  mason: { type: 'mason', hp: 55, walk: 1.6, run: 3.5, civil: true },
   sheep: { type: 'sheep', hp: 30, walk: 0.6, run: 2.5, civil: true },
 };
 
@@ -97,6 +99,7 @@ export class Actor extends Body {
     this.tint = new THREE.Color(v * rand(0.96, 1.04), v, v * rand(0.95, 1.03));
     // his own face, complexion, hair and voice
     this.look = { blood: 0, seed: kind === 'king' ? 0.42 : Math.random(), cry: 0 };
+    this.indoors = false;
     this.voice = kind === 'jarl' ? 0.8 : kind === 'berserker' ? rand(0.78, 0.95) : kind === 'woman' ? rand(0.95, 1.12) : rand(0.84, 1.16);
     this.pace = rand(0.9, 1.1);
     this.stance = `ready${1 + ((Math.random() * 3) | 0)}`;
@@ -172,7 +175,8 @@ export class Actor extends Body {
     } else if ((this.blocking || this.guard > 0) && a.has('block')) {
       if (this.speed < 0.3 || !a.has('bwalk')) a.play('block', 1, false, 0.09);
       else a.play('bwalk', (this.backing ? -1 : 1) * Math.max(0.5, this.speed / 1.4), false, 0.12);
-    } else if (this.speed < 0.2) a.play(this.fighting ? this.stance : 'idle', this.fighting ? this.pace : 0.9, false, 0.2);
+    } else if (this.speed < 0.2 && this.act && a.has(this.act)) a.play(this.act, this.pace, false, 0.35);
+    else if (this.speed < 0.2) a.play(this.fighting ? this.stance : 'idle', this.fighting ? this.pace : 0.9, false, 0.2);
     else if (this.speed < 2.9 || this.strafing) a.play('walk', (this.strafing && this.backing ? -1 : 1) * Math.min(2, this.speed / 1.5));
     else a.play('run', this.speed / 4.6);
     a.update(dt);

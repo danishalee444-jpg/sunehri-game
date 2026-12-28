@@ -76,6 +76,10 @@ export const WALLED = [
   { site: 'jarl', half: 46, gate: [0, 46], out: [0, 1] },
 ];
 
+// ground the king can build on, and the field that has always been there (offsets from the village square)
+export const PLOTS = [[-20, 5], [20, 13], [-20, -27], [-24, 25], [-36, -3], [36, -11], [16, -35], [-8, 45], [-44, 13], [44, 17], [36, -31]];
+export const FIELD = [8, 37];
+
 export const PLACEMENTS = {
   fort: [
     ...walls(44, 'north', STONE),

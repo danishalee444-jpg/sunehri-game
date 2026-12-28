@@ -72,7 +72,10 @@ export class Sound {
     };
     await Promise.all(Array.from({ length: 16 }, worker));
     this.beds = await openBank('beds');
-    this.voice = await openBank('voice');
+    // battle cries and the talk of village and court, numbered one after the other
+    const [cries, court] = await Promise.all([openBank('voice'), openBank('court')]);
+    const n = cries.lines.length;
+    this.voice = { lines: cries.lines.concat(court.lines), bytes: (i) => (i < n ? cries.bytes(i) : court.bytes(i - n)) };
     this.music = await openBank('music');
     this.ready = true;
   }

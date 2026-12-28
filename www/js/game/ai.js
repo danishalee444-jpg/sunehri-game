@@ -314,6 +314,16 @@ function flee(game, a, dt) {
   travel(game, a, a.refuge.x, a.refuge.z, a.stats.run * 1.04, dt);
 }
 
+function victim(game, a, radius) {
+  let best = null, bd = radius;
+  game.hash.near(a.x, a.z, radius, (o) => {
+    if (o.dead || !o.folk) return;
+    const d = dist(a, o);
+    if (d < bd) { bd = d; best = o; }
+  });
+  return best;
+}
+
 function enemy(game, a, dt) {
   const camp = a.camp, plan = camp.plan;
   const b = a.body;
@@ -322,7 +332,9 @@ function enemy(game, a, dt) {
   if (a.think <= 0) {
     a.think = 0.3 + rand(0, 0.3);
     const t = chooseTarget(game, a, awake ? (a.stats.ranged ? 45 : 38) : a.raid ? 26 : 22, 0);
-    const next = t && (a.raid || Math.hypot(t.x - a.home.x, t.z - a.home.z) < 95) ? t : null;
+    let next = t && (a.raid || Math.hypot(t.x - a.home.x, t.z - a.home.z) < 95) ? t : null;
+    // raiders who came to plunder cut down whoever they find
+    if (!next && camp.sack && !a.stats.ranged) next = victim(game, a, 24);
     if (next !== a.target) a.press = false;
     a.target = next;
     if (a.target) game.alert(a, a.target);
@@ -376,16 +388,16 @@ export function wander(game, a, radius, dt) {
   } else stop(a, dt);
 }
 
-// villagers run from drawn swords
+// the king's people live their own day; the sheep merely run from drawn swords
 function civilian(game, a, dt) {
+  if (a.folk) return game.folk.update(a, dt);
   if (a.think <= 0) {
     a.think = 0.6 + rand(0, 0.5);
     const foe = game.nearest(a.x, a.z, 16, 1);
     a.scare = foe ? { x: a.x * 2 - foe.x, z: a.z * 2 - foe.z } : null;
-    if (foe && a.kind !== 'sheep' && Math.random() < 0.25) { game.audio.at(a.kind === 'woman' ? 'wscream' : 'pain', a, 0.9, { rate: a.voice }); a.cryFor = 1.2; }
   }
   if (a.scare) steer(game, a, a.scare.x, a.scare.z, a.stats.run, dt);
-  else wander(game, a, a.kind === 'sheep' ? 6 : 14, dt);
+  else wander(game, a, 6, dt);
 }
 
 // what the body does by itself: being shoved, reeling, getting up. Returns true while he cannot act.

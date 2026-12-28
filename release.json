@@ -1,12 +1,13 @@
 {
-  "version": "1.3",
+  "version": "1.4",
   "date": "28 Dec 2026",
   "title": "Iron Crown",
-  "line": "Raja banein, fauj ke saath ladein, Viking Jarl ka gadh jeetein.",
+  "line": "Raja banein: praja sambhalein, gaon basaayein, Viking Jarl ka gadh jeetein.",
   "notes": [
-    "Sainik ab jodiyon mein, poore maidan mein faile hue ladte hain",
-    "Asli talwar, dhaal aur cheekhon ki awaazein, 200 se zyada alag dialogue",
-    "Zyada khoon-kharaba, naya qila aur gaon, behtar chehre aur kavach",
-    "Upar likha nishana ab wahi chhavni dikhata hai jahan aap lad rahe hain"
+    "Aapki praja: naam, kaam aur roz ki dincharya wale log, din aur raat",
+    "Darbar: lagaan, khushi, anaj, aur 30 alag farmaishein, har ek awaaz ke saath",
+    "Nirmaan: ghar, khet, kuan, bazaar, prarthna ghar, akhada aur burj aankhon ke saamne bante hain",
+    "Gaon par hamle mein praja bhaagti aur marti hai; burj ke teerandaaz pehra dete hain",
+    "Ghayal sainik khoon ki lakeer chhodte hain; mela lagakar jashn manaiye"
   ]
 }

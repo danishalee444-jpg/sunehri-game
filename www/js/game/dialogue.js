@@ -6,7 +6,7 @@ const QUIET = 1.1;               // pause between two ordinary lines
 const HEARING = 34;              // only people this near speak up
 const NAMES = {
   king: 'Raja', guard: 'Talwarbaaz', spearman: 'Bhaala-dhaari', archer: 'Teerandaaz', rider: 'Ghudsawar', man: 'Gaonwala', woman: 'Gaonwali',
-  raider: 'Viking lutera', berserker: 'Berserker', huscarl: 'Huscarl', hunter: 'Viking shikari', norse_rider: 'Viking ghudsawar', jarl: 'Jarl Ragnvald',
+  farmer: 'Kisaan', mason: 'Mistri', raider: 'Viking lutera', berserker: 'Berserker', huscarl: 'Huscarl', hunter: 'Viking shikari', norse_rider: 'Viking ghudsawar', jarl: 'Jarl Ragnvald',
 };
 
 export class Dialogue {
@@ -33,7 +33,7 @@ export class Dialogue {
     const k = this.game.king;
     let best = null, score = 1e9;
     for (const a of this.game.actors) {
-      if (a.dead || !filter(a)) continue;
+      if (a.dead || a.indoors || !filter(a)) continue;
       const d = Math.hypot(a.x - k.x, a.z - k.z);
       if (d > HEARING) continue;
       const s = (a.lines || 0) * 60 + d + rand(0, 14);
@@ -67,8 +67,17 @@ export class Dialogue {
     who.cryFor = Math.max(who.cryFor || 0, seconds);
     const boss = who === k || who.stats.boss;
     this.audio.speak(i, who, boss ? 1.25 : 1, boss ? 1 : 0.95 + who.look.seed * 0.1);
-    this.hud.say(NAMES[who.kind] || '', text, who.team);
-    return true;
+    this.hud.say(who.folk?.name || NAMES[who.kind] || '', text, who.team);
+    return text;
+  }
+
+  // the recorded words of one petition
+  wish(id, who) {
+    const lines = this.audio.voice?.lines;
+    const i = lines ? lines.findIndex((l) => l[0] === `p_${id}`) : -1;
+    if (i < 0) return;
+    this.freeAt = this.game.time + lines[i][2] + QUIET;
+    this.audio.speak(i, who, 1.3, 1);
   }
 
   update() {
