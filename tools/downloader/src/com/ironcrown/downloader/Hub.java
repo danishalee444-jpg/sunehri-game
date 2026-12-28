@@ -17,8 +17,9 @@ final class Hub {
 
     // where the first catalog comes from; the catalog itself may name more or other addresses
     static String[] BASES = {
-            "https://raw.githubusercontent.com/danishalee444-jpg/iron-crown/main/download/",
-            "https://github.com/danishalee444-jpg/iron-crown/raw/main/download/",
+            "https://raw.githubusercontent.com/danishalee444-jpg/sunehri-game/iron-crown/download/",
+            "https://github.com/danishalee444-jpg/sunehri-game/raw/iron-crown/download/",
+            "https://raw.githubusercontent.com/danishalee444-jpg/iron-crown/main/download/",      // should the game move there
     };
     private static Hub instance;
 

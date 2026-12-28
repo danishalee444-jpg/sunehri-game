@@ -265,6 +265,6 @@ public class AppTest {
         press("Game Downloader ka");
         Intent i = shadowOf(app).getNextStartedActivity();
         if (i == null) i = shadowOf(home.get()).getNextStartedActivity();
-        assertEquals("https://github.com/danishalee444-jpg/iron-crown/raw/main/GameDownloader.apk", i.getDataString());
+        assertEquals("https://github.com/danishalee444-jpg/sunehri-game/raw/iron-crown/GameDownloader.apk", i.getDataString());
     }
 }

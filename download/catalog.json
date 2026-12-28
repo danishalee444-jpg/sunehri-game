@@ -1,11 +1,11 @@
 {
  "app": {
   "code": 1,
-  "url": "https://github.com/danishalee444-jpg/iron-crown/raw/main/GameDownloader.apk"
+  "url": "https://github.com/danishalee444-jpg/sunehri-game/raw/iron-crown/GameDownloader.apk"
  },
  "bases": [
-  "https://raw.githubusercontent.com/danishalee444-jpg/iron-crown/main/download/",
-  "https://github.com/danishalee444-jpg/iron-crown/raw/main/download/"
+  "https://raw.githubusercontent.com/danishalee444-jpg/sunehri-game/iron-crown/download/",
+  "https://github.com/danishalee444-jpg/sunehri-game/raw/iron-crown/download/"
  ],
  "games": [
   {

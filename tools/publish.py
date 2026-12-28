@@ -19,7 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GAME = 'iron-crown'
-REPO = 'danishalee444-jpg/iron-crown'
+REPO = 'danishalee444-jpg/sunehri-game'
+BRANCH = 'iron-crown'     # the branch of its own that phones read from
 OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else ROOT / 'download'
 STORE = OUT / 'p'
 BUCKETS = {'tex': 7, 'world': 6, 'env': 1, 'code': 1}
@@ -69,8 +70,8 @@ game = {'id': GAME, 'title': release['title'], 'line': release['line'], 'version
 art = ROOT / 'tools/downloader/art.webp'
 if art.exists():
     game['art'] = put(art.read_bytes())
-catalog = {'app': {'code': int(re.search(r'versionCode="(\d+)"', xml)[1]), 'url': f'https://github.com/{REPO}/raw/main/GameDownloader.apk'},
-           'bases': [f'https://raw.githubusercontent.com/{REPO}/main/download/', f'https://github.com/{REPO}/raw/main/download/'], 'games': [game]}
+catalog = {'app': {'code': int(re.search(r'versionCode="(\d+)"', xml)[1]), 'url': f'https://github.com/{REPO}/raw/{BRANCH}/GameDownloader.apk'},
+           'bases': [f'https://raw.githubusercontent.com/{REPO}/{BRANCH}/download/', f'https://github.com/{REPO}/raw/{BRANCH}/download/'], 'games': [game]}
 
 if old:
     before = old['games'][0]

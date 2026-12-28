@@ -10,6 +10,7 @@ import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
+import org.junit.rules.Timeout;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -17,10 +18,12 @@ import java.nio.file.Files;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Random;
+import java.util.concurrent.TimeUnit;
 import java.util.zip.DeflaterOutputStream;
 
 public class EngineTest {
     @Rule public TemporaryFolder folder = new TemporaryFolder();
+    @Rule public Timeout limit = new Timeout(40, TimeUnit.SECONDS);   // a hang shows where it hangs
     private BadServer server;
     private Store store;
     private File root;
@@ -191,6 +194,25 @@ public class EngineTest {
         Manifest m = publish("1");
         BadServer empty = new BadServer();
         assertEquals(Engine.End.DONE, new Engine(store, m, new String[]{empty.url(), "http://127.0.0.1:1/", server.url()}).run());
+        check(m);
+    }
+
+    @Test
+    public void emptyAddressDoesNotEndTheDownload() throws Exception {
+        server.busy = 1;                                  // the good address turns everything away for a while
+        Manifest m = publish("1");
+        final Engine e = new Engine(store, m, new String[]{server.url(), new BadServer().url()});   // the other has nothing
+        new Thread() {
+            @Override
+            public void run() {
+                try {
+                    Thread.sleep(3000);
+                    server.busy = 0;
+                    e.kick();
+                } catch (InterruptedException x) { }
+            }
+        }.start();
+        assertEquals(Engine.End.DONE, e.run());
         check(m);
     }
 

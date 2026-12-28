@@ -2,7 +2,7 @@
 
 Raja banein, apni fauj ke saath Vikings se ladein. Android 8 ya naya.
 
-**Install:** phone par [GameDownloader.apk](https://github.com/danishalee444-jpg/iron-crown/raw/main/GameDownloader.apk) kholein aur install karein, phir usme **Download** dabayein.
+**Install:** phone par [GameDownloader.apk](https://github.com/danishalee444-jpg/sunehri-game/raw/iron-crown/GameDownloader.apk) kholein aur install karein, phir usme **Download** dabayein.
 
 - Game lagbhag 40 MB hai. Net tootne ya app band hone par download wahin se aage chalta hai.
 - Naye update app ke andar dikhte hain; sirf badli hui files aati hain.
@@ -19,7 +19,7 @@ Raja banein, apni fauj ke saath Vikings se ladein. Android 8 ya naya.
 
 Fresh checkout: `python3 tools/restore.py` puts the art and sound back into `www/assets`.
 
-New update: change the game, raise `version` and write `notes` in `release.json`, run `python3 tools/publish.py`, commit, push.
+New update: change the game, raise `version` and write `notes` in `release.json`, run `python3 tools/publish.py`, commit, push to the branch `iron-crown`. That branch is all Iron Crown uses; the other branches of the repository belong to another game.
 
 New app version: raise `versionCode` in `tools/downloader/AndroidManifest.xml`, run `tools/downloader/build.sh` (needs the signing key, which is not in this repository), copy `dist/GameDownloader.apk` here, run `tools/publish.py`.
 

@@ -17,7 +17,7 @@ import java.util.Set;
  */
 final class Engine {
     static final int LANES = 6;
-    private static final int CONNECT_MS = 12000, READ_MS = 15000, LONGEST_WAIT_MS = 12000, DAMAGED_LIMIT = 5, GONE_LIMIT = 6;
+    private static final int CONNECT_MS = 12000, READ_MS = 15000, LONGEST_WAIT_MS = 6000, DAMAGED_LIMIT = 5, GONE_LIMIT = 2;
 
     enum End { DONE, STOPPED, GONE, NO_SPACE, DAMAGED }
 
@@ -119,7 +119,8 @@ final class Engine {
     /** One part, until it is here and proven correct. */
     private End fetch(Manifest.Part p) {
         File blob = store.part(p);
-        int damaged = 0, gone = 0, wait = 0;
+        int damaged = 0, wait = 0;
+        int[] gone = new int[bases.length];              // how often each address did not have it
         for (int attempt = 0; !stopped && failure == null; attempt++) {
             long before = blob.length();
             boolean pause = false;
@@ -130,11 +131,12 @@ final class Engine {
             }
             if (before < p.size) {
                 try {
-                    int code = pull(bases[attempt % bases.length] + "p/" + p.sha, blob, p.size);
-                    if (code == 404 || code == 410) {
-                        if (++gone >= GONE_LIMIT) return End.GONE;   // replaced by a newer version meanwhile
-                    }
-                    pause = code >= 300;
+                    int at = attempt % bases.length;
+                    for (int i = 0; i < bases.length && gone[at] >= GONE_LIMIT; i++) at = (at + 1) % bases.length;
+                    if (gone[at] >= GONE_LIMIT) return End.GONE;     // nobody has it: replaced by a newer version meanwhile
+                    int code = pull(bases[at] + "p/" + p.sha, blob, p.size);
+                    if (code == 404 || code == 410) gone[at]++;
+                    pause = code >= 300 && code != 404 && code != 410;   // not there: ask the next address at once
                 } catch (IOException e) {
                     if (outOfSpace(e)) return End.NO_SPACE;
                     pause = true;
