@@ -1,0 +1,8 @@
+node_modules/
+dist/
+__pycache__/
+# signing key and password: whoever has them can sign updates for the players' phones
+*.keystore
+*.pass
+# comes back from download/ with tools/restore.py
+www/assets/

@@ -1,0 +1,31 @@
+{
+ "app": {
+  "code": 1,
+  "url": "https://github.com/danishalee444-jpg/iron-crown/raw/main/GameDownloader.apk"
+ },
+ "bases": [
+  "https://raw.githubusercontent.com/danishalee444-jpg/iron-crown/main/download/",
+  "https://github.com/danishalee444-jpg/iron-crown/raw/main/download/"
+ ],
+ "games": [
+  {
+   "id": "iron-crown",
+   "title": "Iron Crown",
+   "line": "Raja banein, fauj ke saath ladein, Viking Jarl ka gadh jeetein.",
+   "version": "1.3",
+   "date": "28 Dec 2026",
+   "manifest": "c6da3801cd2d877ee4fbc049415f12103dd39072428f490c85942546585b9ecf",
+   "download": 40305468,
+   "size": 59656606,
+   "needsApp": 1,
+   "notes": [
+    "Sainik ab jodiyon mein, poore maidan mein faile hue ladte hain",
+    "Asli talwar, dhaal aur cheekhon ki awaazein, 200 se zyada alag dialogue",
+    "Zyada khoon-kharaba, naya qila aur gaon, behtar chehre aur kavach",
+    "Upar likha nishana ab wahi chhavni dikhata hai jahan aap lad rahe hain"
+   ],
+   "art": "0312fd9bbf857c28c6018d44cd4ca22c51f58e3a635b140cee1eadcd995d5aee"
+  }
+ ],
+ "previous": null
+}

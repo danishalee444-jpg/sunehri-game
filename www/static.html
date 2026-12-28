@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><title>Static model preview</title><style>body{margin:0;background:#89a}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { Model, loadDetail } from './js/engine/models.js'; await loadDetail();
+const q = new URLSearchParams(location.search), names = q.get('m').split(',');
+const cols = +(q.get('cols') || 5), cell = +(q.get('cell') || 60);
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setSize(innerWidth, innerHeight); r.shadowMap.enabled = true; r.toneMapping = THREE.ACESFilmicToneMapping; document.body.append(r.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color(0x9fb4c8);
+s.add(new THREE.HemisphereLight(0xc4d8ff, 0x6e5c3e, 1.4)); const sun = new THREE.DirectionalLight(0xffe7c2, 2.8); sun.position.set(-40, 70, 60); s.add(sun);
+const cam = new THREE.PerspectiveCamera(30, innerWidth / innerHeight, 1, 3000);
+const rows = Math.ceil(names.length / cols), info = [];
+for (let i = 0; i < names.length; i++) {
+  try {
+    const m = await Model.load(names[i]);
+    const g = new THREE.Group();
+    for (const gr of m.groups) g.add(new THREE.Mesh(gr.geometry, m.material(gr, 0x8d2226)));
+    g.position.set((i % cols - (cols - 1) / 2) * cell, 0, (Math.floor(i / cols) - (rows - 1)) * cell); g.rotation.y = +(q.get('yaw') || 0.5);
+    s.add(g); info.push(names[i]);
+  } catch (e) { console.log('skip', names[i], e.message); }
+}
+const w = cols * cell, el = +(q.get('el') || 0.6);
+const d = +(q.get('d') || w * 1.05);
+cam.position.set(0, d * el, d); cam.lookAt(0, +(q.get('h') || 4), -(rows - 1) * cell / 2);
+r.render(s, cam); window.app = { ready: true, info }; document.title = 'ready'; window.done = true;
+</script>

@@ -1,0 +1,40 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#8fa3b0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./js/vendor/three.module.js"}}</script></head><body><script type="module">
+import * as THREE from 'three';
+import { loadUnitType, Animator } from './js/engine/crowd.js';
+import { loadKit } from './js/engine/kit.js';
+const q = new URLSearchParams(location.search);
+const names = q.get('u').split(','), clip = q.get('clip') || 'idle', yaw = +(q.get('yaw') || 0.5), frac = +(q.get('t') || 0.3);
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(W, H); document.body.appendChild(r.domElement);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x8fa3b0);
+scene.add(new THREE.HemisphereLight(0xc4d8ff, 0x6e5c3e, 1.35)); const sun = new THREE.DirectionalLight(0xffedcf, 2.35); sun.position.set(-12, 16, 11); scene.add(sun);
+sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -20 }); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.04;
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80).rotateX(-Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x6d6a55 })); floor.receiveShadow = true; scene.add(floor);
+const gap = +(q.get('gap') || 3.2), cols = +(q.get('cols') || names.length);
+const m = new THREE.Matrix4();
+const { loadSky } = await import('./js/world/skybox.js'); const cube = await loadSky();
+const env = new THREE.PMREMGenerator(r).fromCubemap(cube).texture;
+const kit = await loadKit({ size: +(q.get('kit') || 512) });
+for (let i = 0; i < names.length; i++) {
+  const [main, mounted] = names[i].split('~');
+  const t = await loadUnitType(main, 1, kit); scene.add(...t.objects); t.setEnvironment(env);
+  const a = new Animator(t, t.clips[clip] ? clip : Object.keys(t.clips)[0]); a.time = frac * a.clip.dur; a.fade = 0; a.sample();
+  const x = (i % cols - (Math.min(cols, names.length) - 1) / 2) * gap, row = Math.floor(i / cols);
+  m.makeRotationY(yaw).setPosition(x, 0, -row * 6); t.begin(); const look = { blood: +(q.get('blood') || 0), seed: q.get('seed') ? +q.get('seed') : (i * 0.137 + 0.05) % 1, cry: +(q.get('cry') || 0) };
+  t.push(m, a.pose, +(q.get('lod') || 0), null, look, +(q.get('mode') || 0)); t.end();
+  if (mounted) {
+    const u = await loadUnitType(mounted, 1, kit); scene.add(...u.objects); u.setEnvironment(env);
+    const gait = { idle: 'ride_idle', walk: 'ride_walk', trot: 'ride_walk', run: 'ride_run' }[clip] || 'ride_idle';
+    const b = new Animator(u, q.get('rclip') || gait); b.time = frac * b.clip.dur; b.fade = 0; b.sample();
+    const seat = t.anchor('rider', a.pose.b, new THREE.Matrix4()).premultiply(m);
+    u.begin(); u.push(seat, b.pose, +(q.get('lod') || 0)); u.end();
+  }
+}
+const rows = Math.ceil(names.length / cols);
+const cam = new THREE.PerspectiveCamera(30, W / H, 0.1, 500);
+const dist = +(q.get('d') || Math.max(12, cols * gap * 1.1));
+const hy = q.get('h'); if (hy) { cam.position.set(0, +hy + 0.3, dist); cam.lookAt(0, +hy, 0); } else { cam.position.set(0, 3 + rows * 2 + dist * 0.12, dist); cam.lookAt(0, 2, -(rows - 1) * 3); }
+r.render(scene, cam); window.done = true;
+</script></body></html>

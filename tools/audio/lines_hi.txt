@@ -1,0 +1,181 @@
+# category|spoken (Devanagari)|subtitle
+k_follow|सब मेरे साथ चलो!|Sab mere saath chalo!
+k_follow|मेरे पीछे आओ, वीरो!|Mere peeche aao, veero!
+k_follow|कतार बनाओ, आगे बढ़ो!|Kataar banao, aage badho!
+k_follow|मेरे झंडे के नीचे आ जाओ!|Mere jhande ke neeche aa jao!
+k_follow|कोई पीछे ना छूटे!|Koi peeche na chhoote!
+k_follow|साथ रहो, सब साथ रहो!|Saath raho, sab saath raho!
+k_charge|हमला करो!|Hamla karo!
+k_charge|टूट पड़ो उन पर!|Toot pado un par!
+k_charge|आज कोई ज़िंदा ना बचे!|Aaj koi zinda na bache!
+k_charge|खून की नदियां बहा दो!|Khoon ki nadiyaan baha do!
+k_charge|काट डालो सबको!|Kaat daalo sabko!
+k_charge|देवगढ़ के लिए, आक्रमण!|Devgarh ke liye, aakraman!
+k_charge|शेरों की तरह लड़ो!|Sheron ki tarah lado!
+k_charge|मौत बनकर टूट पड़ो!|Maut bankar toot pado!
+k_charge|उनकी लाशों पर से गुज़रो!|Unki laashon par se guzro!
+k_charge|आज इतिहास हमारा नाम लिखेगा!|Aaj itihaas hamara naam likhega!
+k_hold|यहीं रुको!|Yahin ruko!
+k_hold|अपनी जगह मत छोड़ना!|Apni jagah mat chhodna!
+k_hold|डटे रहो, एक कदम पीछे नहीं!|Date raho, ek kadam peeche nahi!
+k_hold|उन्हें आने दो, हम तैयार हैं!|Unhein aane do, hum taiyaar hain!
+k_hold|इस ज़मीन को थामे रखो!|Is zameen ko thaame rakho!
+k_wall|ढाल की दीवार बनाओ!|Dhaal ki deewar banao!
+k_wall|ढालें जोड़ लो, कंधे से कंधा!|Dhaalein jod lo, kandhe se kandha!
+k_wall|ढालें ऊपर!|Dhaalein upar!
+k_wall|लोहे की दीवार बन जाओ!|Lohe ki deewar ban jao!
+k_wall|भाले आगे, ढालें सामने!|Bhaale aage, dhaalein saamne!
+k_volley|तीरंदाज़ो, तीर चलाओ!|Teerandaazo, teer chalao!
+k_volley|आसमान तीरों से भर दो!|Aasmaan teeron se bhar do!
+k_volley|निशाना साधो, छोड़ो!|Nishaana saadho, chhodo!
+k_volley|तीरों की बारिश कर दो!|Teeron ki baarish kar do!
+k_flank|घुड़सवारो, पीछे से घेर लो!|Ghudsavaaro, peeche se gher lo!
+k_flank|बगल से वार करो!|Bagal se vaar karo!
+k_flank|घोड़े दौड़ाओ, कुचल दो उन्हें!|Ghode daudao, kuchal do unhein!
+k_flank|रिसाला, मेरे इशारे पर!|Risaala, mere ishaare par!
+k_kill|यही है तेरा अंजाम!|Yahi hai tera anjaam!
+k_kill|अगला कौन है?|Agla kaun hai?
+k_kill|नरक में जा!|Narak mein ja!
+k_kill|मेरे राज्य में कदम रखने की सज़ा!|Mere rajya mein kadam rakhne ki sazaa!
+k_kill|तेरी तलवार में दम नहीं था!|Teri talwar mein dum nahi tha!
+k_kill|धूल चाट!|Dhool chaat!
+k_kill|राजा का इंसाफ़ यही है!|Raja ka insaaf yahi hai!
+k_kill|और भेजो, मैं यहीं खड़ा हूं!|Aur bhejo, main yahin khada hoon!
+k_kill|तेरा खून मेरी मिट्टी का क़र्ज़ था!|Tera khoon meri mitti ka karz tha!
+k_kill|सिर झुका, या सिर कटा!|Sir jhuka, ya sir kata!
+k_hurt|बस एक खरोंच है, लड़ते रहो!|Bas ek kharonch hai, ladte raho!
+k_hurt|मैं अभी ज़िंदा हूं!|Main abhi zinda hoon!
+k_hurt|मेरा खून सस्ता नहीं है!|Mera khoon sasta nahi hai!
+k_hurt|गिरूंगा नहीं, जब तक सांस है!|Girunga nahi, jab tak saans hai!
+k_win|यह ज़मीन अब हमारी है!|Yeh zameen ab hamari hai!
+k_win|हमारा झंडा लहरा दो!|Hamara jhanda lehra do!
+k_win|शहीदों को सलाम, जीत हमारी है!|Shaheedon ko salaam, jeet hamari hai!
+k_win|अब जार्ल की बारी है!|Ab Jarl ki baari hai!
+k_mount|चल मेरे शेर!|Chal mere sher!
+k_mount|हवा से बातें कर!|Hawa se baatein kar!
+s_ack|जो हुक्म, महाराज!|Jo hukm, Maharaj!
+s_ack|हम तैयार हैं!|Hum taiyaar hain!
+s_ack|आपके लिए जान हाज़िर है!|Aapke liye jaan haazir hai!
+s_ack|जैसा आप कहें, राजन!|Jaisa aap kahein, Raajan!
+s_ack|सुना तुमने? चलो!|Suna tumne? Chalo!
+s_ack|हुक्म मिल गया, भाइयो!|Hukm mil gaya, bhaiyo!
+s_ack|पीछे नहीं हटेंगे!|Peeche nahi hatenge!
+s_ack|महाराज का आदेश है!|Maharaj ka aadesh hai!
+s_ack|अभी कर देते हैं!|Abhi kar dete hain!
+s_ack|तलवारें बाहर निकालो!|Talwarein baahar nikaalo!
+s_cry|मारो सालों को!|Maaro saalon ko!
+s_cry|आगे बढ़ो, आगे बढ़ो!|Aage badho, aage badho!
+s_cry|काट दो इनको!|Kaat do inko!
+s_cry|देवगढ़ की जय!|Devgarh ki jai!
+s_cry|मेरे भाई का बदला लूंगा!|Mere bhai ka badla loonga!
+s_cry|भागने मत देना!|Bhaagne mat dena!
+s_cry|घेर लो इसे!|Gher lo ise!
+s_cry|आज मेरी कुल्हाड़ी प्यासी है!|Aaj meri kulhaadi pyaasi hai!
+s_cry|इसकी गर्दन मेरी है!|Iski gardan meri hai!
+s_cry|दाईं तरफ़ से आ रहे हैं!|Daayi taraf se aa rahe hain!
+s_cry|बाईं तरफ़ संभालो!|Baayi taraf sambhaalo!
+s_cry|ढाल तोड़ दो इसकी!|Dhaal tod do iski!
+s_cry|एक और आया, मारो!|Ek aur aaya, maaro!
+s_cry|पैर काट दो इसके!|Pair kaat do iske!
+s_cry|रुकना मत, मारते रहो!|Rukna mat, maarte raho!
+s_cry|मौत से मत डरो!|Maut se mat daro!
+s_cry|इन दरिंदों को खत्म करो!|In darindon ko khatm karo!
+s_cry|मेरे पीछे संभाल!|Mere peeche sambhaal!
+s_cry|आ जा, हिम्मत है तो आ!|Aa ja, himmat hai to aa!
+s_cry|मां की कसम, नहीं छोड़ूंगा!|Maa ki kasam, nahi chhodunga!
+s_kill|एक गिरा दिया!|Ek gira diya!
+s_kill|यह गया!|Yeh gaya!
+s_kill|यह ले!|Yeh le!
+s_kill|तीसरा था मेरा आज!|Teesra tha mera aaj!
+s_kill|खत्म इसका खेल!|Khatm iska khel!
+s_kill|गांव जलाने की सज़ा मिली!|Gaon jalaane ki sazaa mili!
+s_kill|गिर गया दैत्य!|Gir gaya daitya!
+s_kill|मेरी तलवार ने पी लिया खून!|Meri talwar ne pee liya khoon!
+s_kill|भाई, तेरा बदला पूरा हुआ!|Bhai, tera badla poora hua!
+s_kill|इतने में ही ढेर हो गया?|Itne mein hi dher ho gaya?
+s_kill|अगले को भेजो!|Agle ko bhejo!
+s_kill|देखा? ऐसे मारते हैं!|Dekha? Aise maarte hain!
+s_hurt|आह! मेरा हाथ!|Aah! Mera haath!
+s_hurt|मुझे लग गई है!|Mujhe lag gayi hai!
+s_hurt|खून बंद नहीं हो रहा!|Khoon band nahi ho raha!
+s_hurt|बचाओ मुझे, कोई है?|Bachao mujhe, koi hai?
+s_hurt|मेरी आंख! मेरी आंख!|Meri aankh! Meri aankh!
+s_hurt|घाव गहरा है, पर लड़ूंगा!|Ghaav gehra hai, par ladunga!
+s_hurt|मेरी टांग गई!|Meri taang gayi!
+s_hurt|ढाल टूट गई मेरी!|Dhaal toot gayi meri!
+s_hurt|कोई मुझे पीछे खींचो!|Koi mujhe peeche kheencho!
+s_last|मां... मुझे माफ़ करना...|Maa... mujhe maaf karna...
+s_last|घर पर कह देना... मैं भागा नहीं...|Ghar par keh dena... main bhaaga nahi...
+s_last|महाराज... जीत जाना...|Maharaj... jeet jaana...
+s_last|ठंड... लग रही है...|Thand... lag rahi hai...
+s_last|मेरे बेटे को... यह तलवार देना...|Mere bete ko... yeh talwar dena...
+s_last|नहीं... अभी नहीं...|Nahi... abhi nahi...
+s_last|मैं... गांव वापस...|Main... gaon waapas...
+s_ally|अर्जुन गिर गया!|Arjun gir gaya!
+s_ally|नहीं! मेरे भाई!|Nahi! Mere bhai!
+s_ally|उन्होंने भीम को मार दिया!|Unhone Bheem ko maar diya!
+s_ally|जगह भरो, दीवार मत टूटने दो!|Jagah bharo, deewar mat tootne do!
+s_ally|विक्रम! उठ, विक्रम!|Vikram! Uth, Vikram!
+s_ally|इसका हिसाब होगा!|Iska hisaab hoga!
+s_ally|हमारे आदमी गिर रहे हैं!|Hamare aadmi gir rahe hain!
+s_ally|साहस रखो, मत घबराओ!|Saahas rakho, mat ghabrao!
+s_spot|वो रहे दुश्मन!|Wo rahe dushman!
+s_spot|सामने वाइकिंग हैं!|Saamne Viking hain!
+s_spot|होशियार! दुश्मन!|Hoshiyaar! Dushman!
+s_spot|भगवान, कितने सारे हैं!|Bhagwan, kitne saare hain!
+s_spot|उनके हाथ में कुल्हाड़ियां हैं!|Unke haath mein kulhaadiyaan hain!
+s_spot|तीरंदाज़ हैं उनके पास, ढाल उठाओ!|Teerandaaz hain unke paas, dhaal uthao!
+s_spot|वो हमें देख चुके हैं!|Wo humein dekh chuke hain!
+s_rout|भाग रहे हैं कायर!|Bhaag rahe hain kaayar!
+s_rout|देखो, पीठ दिखा रहे हैं!|Dekho, peeth dikha rahe hain!
+s_rout|टूट गए वो, पीछा करो!|Toot gaye wo, peechha karo!
+s_rout|कहां भागता है? रुक!|Kahan bhaagta hai? Ruk!
+s_rout|उनकी हिम्मत जवाब दे गई!|Unki himmat jawab de gayi!
+s_king|महाराज घायल हैं! बचाओ उन्हें!|Maharaj ghaayal hain! Bachao unhein!
+s_king|राजा को घेरे में लो!|Raja ko ghere mein lo!
+s_king|महाराज के पास पहुंचो!|Maharaj ke paas pahuncho!
+s_king|ढाल दो राजा को!|Dhaal do Raja ko!
+s_fallen|महाराज गिर गए!|Maharaj gir gaye!
+s_fallen|नहीं! राजा नहीं रहे!|Nahi! Raja nahi rahe!
+s_win|जीत गए! हम जीत गए!|Jeet gaye! Hum jeet gaye!
+s_win|महाराज की जय हो!|Maharaj ki jai ho!
+s_win|आज रात दावत होगी!|Aaj raat daawat hogi!
+s_win|मैं ज़िंदा हूं! यकीन नहीं होता!|Main zinda hoon! Yakeen nahi hota!
+s_win|शहीदों को मत भूलना!|Shaheedon ko mat bhoolna!
+s_win|अगला किला भी हमारा होगा!|Agla qila bhi hamara hoga!
+s_march|कितनी दूर है अभी?|Kitni door hai abhi?
+s_march|मेरे जूते में पत्थर है यार।|Mere joote mein patthar hai yaar.
+s_march|मेरी मां कहती थी, खेती कर ले।|Meri maa kehti thi, kheti kar le.
+s_march|कल रात मैंने वाइकिंग सपने में देखा।|Kal raat maine Viking sapne mein dekha.
+s_march|यह जंगल मुझे पसंद नहीं।|Yeh jungle mujhe pasand nahi.
+s_march|सुना है जार्ल सात फुट का है।|Suna hai Jarl saat foot ka hai.
+s_march|जीत के बाद मैं शादी करूंगा।|Jeet ke baad main shaadi karunga.
+s_march|मौसम बदल रहा है, हवा ठंडी है।|Mausam badal raha hai, hawa thandi hai.
+s_march|तलवार तेज़ की या नहीं?|Talwar tez ki ya nahi?
+s_march|मेरे दादा भी यहीं लड़े थे।|Mere dada bhi yahin lade the.
+s_march|भूख लगी है, रोटी है किसी के पास?|Bhookh lagi hai, roti hai kisi ke paas?
+s_march|चुप रहो, आवाज़ दूर तक जाती है।|Chup raho, aawaz door tak jaati hai.
+s_march|महाराज खुद आगे चलते हैं, देखा?|Maharaj khud aage chalte hain, dekha?
+s_march|यह कवच मुझे मार डालेगा।|Yeh kavach mujhe maar daalega.
+s_march|बंदरगाह जीतें तो लूटमार रुकेगी।|Bandargaah jeetein to lootmaar rukegi.
+s_march|डर लग रहा है? मुझे भी।|Dar lag raha hai? Mujhe bhi.
+s_march|मेरी घरवाली को बेटा हुआ है!|Meri gharwaali ko beta hua hai!
+s_march|पहाड़ों में बर्फ़ गिर रही होगी।|Pahaadon mein barf gir rahi hogi.
+v_man|महाराज पधारे हैं!|Maharaj padhaare hain!
+v_man|उन्होंने मेरा घर जला दिया, महाराज।|Unhone mera ghar jala diya, Maharaj.
+v_man|हमारी रक्षा कीजिए!|Hamari raksha kijiye!
+v_man|फ़सल इस साल अच्छी है।|Fasal is saal achhi hai.
+v_man|मेरा बेटा आपकी फ़ौज में है।|Mera beta aapki fauj mein hai.
+v_man|लौट आए! सब लौट आए!|Laut aaye! Sab laut aaye!
+v_woman|भगवान आपको लंबी उम्र दे!|Bhagwan aapko lambi umr de!
+v_woman|मेरे पति कब लौटेंगे?|Mere pati kab lautenge?
+v_woman|बच्चों को अंदर ले जाओ!|Bachchon ko andar le jao!
+v_woman|वो फिर आएंगे, मुझे डर लगता है।|Wo phir aayenge, mujhe dar lagta hai.
+v_woman|पानी पी लीजिए, महाराज।|Paani pee lijiye, Maharaj.
+v_woman|उन्हें मत छोड़ना, महाराज!|Unhein mat chhodna, Maharaj!
+v_raid|लुटेरे आ गए! भागो!|Lutere aa gaye! Bhaago!
+v_raid|बचाओ! गांव पर हमला हुआ है!|Bachao! Gaon par hamla hua hai!
+x_chant|हमला!|Hamla!
+x_chant|महाराज की जय!|Maharaj ki jai!
+x_chant|मारो!|Maaro!
+x_chant|आगे बढ़ो!|Aage badho!

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<title>Iron Crown</title>
+<meta name="claude:search" content="Open-world 3D medieval war game in the browser, with Hinglish text. You play a king who leads an army against northmen: fight with sword, axe, spear or bow, ride a horse, give orders and capture camps and forts. Touch and keyboard controls.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{ "imports": { "three": "./js/vendor/three.module.js" } }</script>
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="splatter"></div>
+<div id="vignette"></div>
+
+<div id="hud" hidden>
+  <div id="status">
+    <div class="bar"><i id="hp"></i></div>
+    <div class="bar thin"><i id="sta"></i></div>
+    <div class="chips"><span class="gold">Sona <b id="gold">0</b></span><span>Fauj <b id="armyCount">0</b></span></div>
+  </div>
+  <div id="top">
+    <div id="objective"><svg id="objArrow" viewBox="0 0 16 16"><path d="M8 1 14 14 8 11 2 14Z"/></svg><span id="objText"></span></div>
+    <div id="foe" hidden><div id="foeName"></div><div class="bar"><i id="foeHp" style="background:#b02a20"></i></div></div>
+    <div id="toast"></div>
+  </div>
+  <div id="corner">
+    <button id="menuBtn" aria-label="Menu">☰</button>
+    <button id="mapbox" aria-label="Naksha"><canvas id="minimap" width="200" height="200"></canvas></button>
+  </div>
+  <div id="say" aria-live="off"><b></b> <span></span></div>
+  <div id="flash"></div>
+  <div id="banner"><h2></h2><p></p></div>
+  <div id="commands">
+    <button id="cmd-follow" data-action="follow">Saath chalo</button>
+    <button id="cmd-charge" data-action="charge">Hamla!</button>
+    <button id="cmd-hold" data-action="hold">Yahin ruko</button>
+    <button id="cmd-wall" data-action="wall">Dhaal-deewar</button>
+    <button id="cmd-volley" data-action="volley">Teer-varsha</button>
+    <button id="cmd-flank" data-action="flank">Gheraav</button>
+    <button id="recruitBtn" data-action="recruit" hidden>+ Bharti</button>
+  </div>
+  <div id="actions">
+    <button id="weaponBtn" class="round" data-action="weapon" aria-label="Hathiyaar badlein">
+      <svg viewBox="0 0 24 24" class="wicon" data-w="Talwar"><path d="M20 4 10 14M20 4h-4M20 4v4M7 13l4 4M8 16l-4 4"/></svg>
+      <svg viewBox="0 0 24 24" class="wicon" data-w="Kulhaadi" hidden><path d="M5 20 16 9M13 6c3-3 7-1 8 2-1 3-3 5-6 6-1-3-2-5-2-8Z"/></svg>
+      <svg viewBox="0 0 24 24" class="wicon" data-w="Bhaala" hidden><path d="M3 21 16 8M15 5l6-2-2 6-4-1Z"/></svg>
+      <svg viewBox="0 0 24 24" class="wicon" data-w="Dhanush" hidden><path d="M6 3c9 1 15 7 15 15M6 3l15 15M3 21 14 10M3 17v4h4"/></svg>
+      <span id="weaponName"></span>
+    </button>
+    <button id="mountBtn" class="round" data-action="mount" aria-label="Ghoda">
+      <svg viewBox="0 0 24 24"><path d="M6 21c0-7 1-11 6-14l1-4 3 3 4 6-2 3-4-2c-2 2-2 5-1 8"/><path d="M13 10h.1"/></svg>
+    </button>
+    <button id="blockBtn" class="round" data-action="block" data-hold aria-label="Dhaal">
+      <svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6Z"/><path d="M12 7v10M8 11h8"/></svg>
+    </button>
+    <button id="rollBtn" class="round" data-action="roll" aria-label="Bachav: kood kar hato">
+      <svg viewBox="0 0 24 24"><path d="M4 17c2-7 8-10 14-7M18 10l-1-5M18 10l-5 2M5 21h14"/></svg>
+    </button>
+    <button id="attackBtn" class="round" data-action="attack" data-hold aria-label="Waar">
+      <svg viewBox="0 0 24 24"><path d="M19 3 8 14M19 3l-4 1M19 3l-1 4M5 13l6 6M7 17l-4 4M5 3l11 11M5 3l4 1M5 3l1 4M19 13l-6 6M17 17l4 4"/></svg>
+    </button>
+  </div>
+</div>
+<div id="stick"><div id="knob"></div></div>
+<div id="panel" class="modal" hidden></div>
+
+<div id="loading">
+  <h1>IRON CROWN</h1>
+  <p>Aap Maharaj hain. Uttar se Viking laute hain. Apni fauj lekar unke thikane jeetiye, aur Jarl Ragnvald ke gadh tak pahunchiye.</p>
+  <div id="progress"><i></i></div>
+  <p id="loadText">Rajya tayyar ho raha hai…</p>
+  <button id="startBtn" hidden>Yuddh shuru karein</button>
+  <p id="loadError" hidden></p>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
